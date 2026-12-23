@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CTA from '../components/CTA.astro';
+import { industries, img } from '../data/site';
+---
+
+<Base title="Industries" description="Beyond edible oil, ENN Engineers applies its design and project discipline to architecture, power and steel.">
+  <PageHero
+    eyebrow="Industries"
+    title="Engineering beyond edible oil"
+    lede="The same design and project discipline, applied across core industrial sectors."
+    crumbs={[{ label: 'Industries' }]}
+  />
+
+  <section class="section">
+    <div class="wrap grid grid--3">
+      {
+        industries.map((x, i) => (
+          <a class="tile" href={`/${x.slug}/`} data-reveal style={`--d:${i * 60}ms`}>
+            <div class="frame">
+              <Image src={img(x.image!)} alt="" width={640} height={420} fit="cover" densities={[1, 2]} />
+            </div>
+            <span class="mono idx">0{i + 1}</span>
+            <h2>{x.title}</h2>
+            <p class="muted">{x.summary}</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <CTA />
+</Base>
+
+<style>
+  .tile {
+    display: grid;
+    gap: 0.6rem;
+    align-content: start;
+    padding: 0.75rem 0.75rem 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    transition:
+      border-color 0.2s ease,
+      transform 0.2s ease;
+  }
+  .tile:hover {
+    border-color: var(--blue);
+    transform: translateY(-3px);
+  }
+  .frame {
+    aspect-ratio: 3 / 2;
+    margin-bottom: 0.6rem;
+  }
+  .tile > :not(.frame) {
+    padding-inline: 0.6rem;
+  }
+  .idx {
+    font-size: 0.72rem;
+    color: var(--accent);
+  }
+  h2 {
+    font-size: 1.4rem;
+  }
+  p {
+    font-size: 0.95rem;
+  }
+</style>

@@ -1,0 +1,240 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { company, processes, services } from '../data/site';
+import { disciplines } from '../data/ev';
+---
+
+<Base title="Contact" description={`Get in touch with ${company.name} about a new plant, an upgrade, spares or service support.`}>
+  <PageHero
+    eyebrow="Contact"
+    title="Get in touch with our team"
+    lede="Tell us about your plant or your EV site. An engineer will respond with the next steps."
+    crumbs={[{ label: 'Contact Us' }]}
+  />
+
+  <section class="section">
+    <div class="wrap layout">
+      <aside class="info" data-reveal>
+        <div>
+          <span class="eyebrow">Email</span>
+          <a class="big" href={`mailto:${company.email}`}>{company.email}</a>
+        </div>
+        <div>
+          <span class="eyebrow">Phone</span>
+          <ul class="phones">
+            {company.phones.map((p) => <li><a class="mono" href={`tel:${p.replace(/\s/g, '')}`}>{p}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <span class="eyebrow">We can help with</span>
+          <ul class="chips">
+            <li>New plants</li>
+            <li>Capacity upgrades</li>
+            <li>Automation</li>
+            <li>Plant spares</li>
+            <li>Fabrication</li>
+            <li>Service support</li>
+            <li>EV charging sites</li>
+            <li>HT / LT substations</li>
+          </ul>
+        </div>
+        <p class="muted note">
+          Whether you are a client planning a project or a vendor who wants to work with us, use the form and choose the
+          matching option.
+        </p>
+      </aside>
+
+      <!--
+        No backend yet: the form opens the visitor's email app with the message pre-filled.
+        To send directly from the site, point `action` at a form endpoint and remove the script below.
+      -->
+      <form class="form" data-contact data-to={company.email} data-reveal style="--d:120ms">
+        <div class="row">
+          <label>
+            <span>Name *</span>
+            <input name="name" autocomplete="name" required />
+          </label>
+          <label>
+            <span>Company</span>
+            <input name="company" autocomplete="organization" />
+          </label>
+        </div>
+        <div class="row">
+          <label>
+            <span>Email *</span>
+            <input name="email" type="email" autocomplete="email" required />
+          </label>
+          <label>
+            <span>Phone</span>
+            <input name="phone" type="tel" autocomplete="tel" />
+          </label>
+        </div>
+        <div class="row">
+          <label>
+            <span>I am a *</span>
+            <select name="type" required>
+              <option value="">Please choose an option</option>
+              <option>Client</option>
+              <option>Vendor</option>
+            </select>
+          </label>
+          <label>
+            <span>Interested in</span>
+            <select name="interest">
+              <option value="">General enquiry</option>
+              <optgroup label="Edible oil process">
+                {processes.map((p) => <option>{p.short}</option>)}
+              </optgroup>
+              <optgroup label="EV & power infrastructure">
+                {disciplines.map((d) => <option>{d.short}</option>)}
+              </optgroup>
+              <optgroup label="Services">
+                {services.map((s) => <option>{s.short}</option>)}
+              </optgroup>
+            </select>
+          </label>
+        </div>
+        <label>
+          <span>Message *</span>
+          <textarea name="message" rows="6" required placeholder="Plant capacity and product, or EV site location and scope…"></textarea>
+        </label>
+        <div class="form__foot">
+          <button class="btn" type="submit">Send enquiry <span class="arrow">→</span></button>
+          <p class="muted" data-status aria-live="polite">Opens your email app with the enquiry ready to send.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact]')!;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const get = (k: string) => String(d.get(k) ?? '').trim();
+    const subject = `Website enquiry (${get('type')})${get('interest') ? ` – ${get('interest')}` : ''}`;
+    const body = [
+      `Name: ${get('name')}`,
+      `Company: ${get('company') || '-'}`,
+      `Email: ${get('email')}`,
+      `Phone: ${get('phone') || '-'}`,
+      `Type: ${get('type')}`,
+      `Interested in: ${get('interest') || 'General enquiry'}`,
+      '',
+      get('message'),
+    ].join('\n');
+    window.location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    form.querySelector('[data-status]')!.textContent =
+      'Your email app should now be open. If it is not, write to us directly at ' + form.dataset.to + '.';
+  });
+</script>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+  .info {
+    display: grid;
+    gap: 2.25rem;
+  }
+  .info > div {
+    display: grid;
+    gap: 0.9rem;
+    justify-items: start;
+  }
+  .big {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 2.6vw, 1.8rem);
+    font-weight: 600;
+    word-break: break-word;
+  }
+  .big:hover {
+    color: var(--accent);
+  }
+  .phones {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.35rem;
+    font-size: 1.05rem;
+  }
+  .phones a:hover {
+    color: var(--accent);
+  }
+  .note {
+    font-size: 0.92rem;
+    border-left: 2px solid var(--accent);
+    padding-left: 1rem;
+  }
+  .form {
+    display: grid;
+    gap: 1.1rem;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    border: 1px solid var(--line-strong);
+    border-radius: 20px;
+    background: var(--ink-800);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.1rem;
+  }
+  label {
+    display: grid;
+    gap: 0.45rem;
+  }
+  label span {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: var(--text);
+    background: var(--ink-900);
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    padding: 0.8rem 0.9rem;
+    width: 100%;
+    transition: border-color 0.2s ease;
+  }
+  textarea {
+    resize: vertical;
+  }
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  ::placeholder {
+    color: #5f6f87;
+  }
+  .form__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.25rem;
+    margin-top: 0.4rem;
+  }
+  .form__foot p {
+    font-size: 0.85rem;
+    flex: 1 1 240px;
+  }
+  @media (max-width: 860px) {
+    .layout,
+    .row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

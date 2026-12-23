@@ -1,0 +1,194 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CTA from '../components/CTA.astro';
+import { img, company, clients, testimonials } from '../data/site';
+
+const scope = [
+  {
+    t: 'Oil extraction',
+    d: 'Turnkey extraction projects for mustard, sesame, coconut and groundnut.',
+  },
+  {
+    t: 'Pre-treatment & refining',
+    d: 'Refining and modification of palm, soya, sunflower, rice bran and cottonseed oils and fats.',
+  },
+  {
+    t: 'Specialty fats',
+    d: 'Value-added products: bakery shortening, margarine, esterification, inter-esterification and hydrogenation.',
+  },
+  {
+    t: 'Automation',
+    d: 'Bespoke automation solutions and plant automation upgrades that support production growth.',
+  },
+];
+---
+
+<Base title="About" description={`About ${company.name}: process plants and equipment for the edible oil and fats industry since ${company.founded}.`}>
+  <PageHero
+    eyebrow={`Since ${company.founded}`}
+    title="Engineering the edible oil industry"
+    lede="ENN is a cutting-edge solution provider for the oil and fats process industry, manufacturing and supplying customised, highly energy-efficient and innovative plant and equipment."
+    crumbs={[{ label: 'About' }]}
+  />
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="prose" data-reveal>
+        <span class="eyebrow">Who we are</span>
+        <h2>Built to take on the hard parts of the process.</h2>
+        <p>
+          ENN commenced in {company.founded} and has since spurred the development and growth of the oil and fats industry,
+          undertaking the most demanding areas of the process industry.
+        </p>
+        <p class="muted">
+          With vast experience in designing and implementing bespoke automation solutions, we deliver turnkey projects
+          that cover oil extraction, pre-treatment, refining, modification of oils and fats, and value-added specialty
+          products.
+        </p>
+      </div>
+      <div class="frame hero-photo" data-reveal style="--d:120ms">
+        <Image src={img('misc/yard-vessels.jpg')} alt="Fabricated process vessels ready for dispatch" width={900} densities={[1, 2]} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Scope</span>
+        <h2>What we take on</h2>
+      </div>
+      <div class="grid grid--3">
+        {
+          scope.map((s, i) => (
+            <article class="card" data-reveal style={`--d:${i * 70}ms`}>
+              <span class="idx">0{i + 1}</span>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="frame md" data-reveal>
+        <Image src={img('misc/managing-director.png')} alt="Mr. Asif Hussain, Managing Director" width={720} densities={[1, 2]} />
+      </div>
+      <div class="prose" data-reveal style="--d:120ms">
+        <span class="eyebrow">Leadership</span>
+        <h2>Mr. Asif Hussain</h2>
+        <p class="mono role">Founder &amp; Managing Director</p>
+        <p>
+          The founding pillar of the company, Mr. Asif Hussain leads ENN with 23 years of experience in the oil and fats
+          domain.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Client &amp; partner ecosystem</span>
+        <h2>Trusted by leading names in edible oil and food processing.</h2>
+        <p class="lede">Long-term relationships built through successful project handovers and consistent operational support.</p>
+      </div>
+      <figure class="sheet map" data-reveal>
+        <Image src={img('misc/client-map.jpg')} alt="World map of ENN client and partner locations" width={1400} densities={[1, 2]} />
+      </figure>
+      <ul class="logos" data-reveal>
+        {clients.map((c) => <li><Image src={img(c.logo)} alt={c.name} width={220} height={220} densities={[1, 2]} /></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Testimonials</span>
+        <h2>What clients say about us</h2>
+      </div>
+      <div class="quotes">
+        {
+          testimonials.map((t) => (
+            <figure class="card quote" data-reveal>
+              <blockquote>“{t.quote}”</blockquote>
+              <figcaption>
+                <strong>{t.who}</strong>
+                <span class="mono">{t.tag}</span>
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</Base>
+
+<style>
+  .hero-photo {
+    aspect-ratio: 16 / 10;
+  }
+  .md {
+    aspect-ratio: 1;
+    max-width: 480px;
+  }
+  .role {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .map {
+    margin: 0 0 1.25rem;
+  }
+  .logos {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 0.75rem;
+  }
+  .logos li {
+    background: #fff;
+    border: 1px solid rgb(15 26 44 / 0.1);
+    border-radius: var(--radius);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    padding: 0.5rem;
+  }
+  .quotes {
+    columns: 3 300px;
+    column-gap: 1.1rem;
+  }
+  .quote {
+    margin: 0 0 1.1rem;
+    break-inside: avoid;
+    gap: 1.25rem;
+  }
+  .quote blockquote {
+    margin: 0;
+    color: #c6d1e2;
+  }
+  .quote figcaption {
+    display: grid;
+    gap: 0.15rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1rem;
+  }
+  .quote .mono {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+</style>

@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import { img } from '../data/site';
+import { evClients } from '../data/ev';
+
+interface Props {
+  units?: boolean;
+}
+const { units = true } = Astro.props;
+const fmt = (n: number) => n.toLocaleString('en-IN');
+---
+
+<ul class="logos" data-reveal>
+  {
+    evClients.map((c) => (
+      <li>
+        <div class="logos__mark">
+          <Image src={img(c.logo)} alt={c.name} height={120} densities={[1, 2]} />
+        </div>
+        {units && (
+          <p>
+            <strong class="mono" data-count>{fmt(c.units)}</strong>
+            <span>units · {c.name}</span>
+          </p>
+        )}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .logos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+    gap: 0.75rem;
+  }
+  .logos li {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--ink-900);
+    display: grid;
+    grid-template-rows: auto 1fr;
+  }
+  .logos__mark {
+    background: #fff;
+    height: 112px;
+    display: grid;
+    place-items: center;
+    padding: 0.9rem 1.2rem;
+  }
+  .logos__mark img {
+    max-height: 84px;
+    max-width: min(100%, 170px);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+  .logos p {
+    margin: 0;
+    padding: 0.7rem 0.9rem 0.8rem;
+    display: grid;
+    gap: 0.1rem;
+  }
+  .logos strong {
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--accent);
+  }
+  .logos span {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+</style>

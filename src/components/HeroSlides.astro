@@ -1,0 +1,127 @@
+---
+/* Full-bleed crossfading background slideshow for hero sections. */
+import { Image } from 'astro:assets';
+
+interface Slide {
+  src: ImageMetadata;
+  pos?: string;
+}
+interface Props {
+  slides: Slide[];
+  interval?: number;
+}
+const { slides, interval = 4000 } = Astro.props;
+---
+
+<div class="slides" data-slides data-interval={interval} aria-hidden="true">
+  {
+    slides.map((s, i) => (
+      <Image
+        class:list={['slide', { on: i === 0 }]}
+        src={s.src}
+        alt=""
+        widths={[800, 1280, 1600, 2400]}
+        sizes="100vw"
+        loading={i === 0 ? 'eager' : 'lazy'}
+        fetchpriority={i === 0 ? 'high' : 'auto'}
+        style={s.pos ? `object-position:${s.pos}` : undefined}
+      />
+    ))
+  }
+</div>
+{
+  slides.length > 1 && (
+    <div class="dots" data-slide-dots>
+      {slides.map((_, i) => <button type="button" aria-label={`Show photo ${i + 1}`} aria-current={i === 0 ? 'true' : undefined} />)}
+    </div>
+  )
+}
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-slides]').forEach((root) => {
+    const slides = [...root.querySelectorAll<HTMLImageElement>('.slide')];
+    const dots = [...(root.parentElement?.querySelectorAll<HTMLButtonElement>('[data-slide-dots] button') ?? [])];
+    if (slides.length < 2) return;
+    const every = Number(root.dataset.interval) || 4000;
+    let at = 0;
+    let timer = 0;
+
+    const show = (n: number) => {
+      at = (n + slides.length) % slides.length;
+      slides[at].loading = 'eager';
+      slides[(at + 1) % slides.length].loading = 'eager';
+      slides.forEach((s, i) => s.classList.toggle('on', i === at));
+      dots.forEach((d, i) => (i === at ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+    };
+    const start = () => {
+      clearInterval(timer);
+      timer = window.setInterval(() => show(at + 1), every);
+    };
+
+    dots.forEach((d, i) =>
+      d.addEventListener('click', () => {
+        show(i);
+        start();
+      }),
+    );
+    document.addEventListener('visibilitychange', () => (document.hidden ? clearInterval(timer) : start()));
+    slides[1].loading = 'eager';
+    start();
+  });
+</script>
+
+<style>
+  .slides,
+  .slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .slide {
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.06);
+    transition:
+      opacity 1.2s ease,
+      transform 7s linear;
+  }
+  .slide.on {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .dots {
+    position: absolute;
+    z-index: 2;
+    right: max(var(--gutter), calc((100vw - var(--wrap)) / 2));
+    top: calc(var(--header-h) + 1.5rem);
+    display: flex;
+    gap: 0.4rem;
+  }
+  .dots button {
+    width: 26px;
+    height: 14px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    position: relative;
+  }
+  .dots button::before {
+    content: '';
+    position: absolute;
+    inset: 6px 0;
+    border-radius: 2px;
+    background: rgb(255 255 255 / 0.3);
+    transition: background 0.3s ease;
+  }
+  .dots button[aria-current]::before {
+    background: var(--accent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .slide {
+      transform: none;
+      transition: opacity 0.3s ease;
+    }
+  }
+</style>

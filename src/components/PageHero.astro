@@ -1,0 +1,73 @@
+---
+interface Crumb {
+  label: string;
+  href?: string;
+}
+interface Props {
+  eyebrow: string;
+  title: string;
+  lede?: string;
+  crumbs?: Crumb[];
+}
+const { eyebrow, title, lede, crumbs = [] } = Astro.props;
+---
+
+<section class="ph">
+  <div class="gridlines"></div>
+  <div class="wrap ph__in">
+    <nav class="crumbs mono" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      {
+        crumbs.map((c) => (
+          <>
+            <span aria-hidden="true">/</span>
+            {c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
+          </>
+        ))
+      }
+    </nav>
+    <span class="eyebrow">{eyebrow}</span>
+    <h1>{title}</h1>
+    {lede && <p class="lede">{lede}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .ph {
+    position: relative;
+    padding-top: calc(var(--header-h) + clamp(3rem, 7vw, 5.5rem));
+    padding-bottom: clamp(3rem, 6vw, 4.5rem);
+    border-bottom: 1px solid var(--line);
+    background:
+      radial-gradient(700px 320px at 85% 0%, var(--glow), transparent 70%),
+      var(--ink-900);
+    overflow: hidden;
+  }
+  .ph__in {
+    position: relative;
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+  h1 {
+    font-size: clamp(2.2rem, 5vw, 3.75rem);
+    max-width: 18ch;
+  }
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+  .crumbs a:hover {
+    color: var(--text);
+  }
+  .crumbs [aria-current] {
+    color: var(--text);
+  }
+</style>

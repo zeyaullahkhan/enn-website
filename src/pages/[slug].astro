@@ -1,0 +1,306 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CTA from '../components/CTA.astro';
+import { entries, processes, services, industries, kindMeta, img, type Entry } from '../data/site';
+
+export function getStaticPaths() {
+  return entries.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
+}
+
+interface Props {
+  entry: Entry;
+}
+const { entry } = Astro.props;
+const meta = kindMeta[entry.kind];
+const group = entry.kind === 'process' ? processes : entry.kind === 'service' ? services : industries;
+const i = group.findIndex((e) => e.slug === entry.slug);
+const prev = group[i - 1];
+const next = group[i + 1];
+const eyebrow =
+  entry.kind === 'process'
+    ? `Stage ${String(i + 1).padStart(2, '0')} / ${group.length} · ${meta.label}`
+    : meta.label;
+---
+
+<Base title={entry.title} description={entry.summary}>
+  <PageHero
+    eyebrow={eyebrow}
+    title={entry.title}
+    lede={entry.summary}
+    crumbs={[{ label: meta.hubTitle, href: meta.hub }, { label: entry.short }]}
+  />
+
+  <section class="section">
+    <div class:list={['wrap', 'body', { 'body--solo': !entry.image || entry.diagram }]}>
+      <div class="prose" data-reveal>
+        {entry.body.map((p) => <p>{p}</p>)}
+
+        {
+          entry.points && (
+            <ol class="steps">
+              {entry.points.map((pt, n) => (
+                <li>
+                  <span class="mono">{String(n + 1).padStart(2, '0')}</span>
+                  {pt}
+                </li>
+              ))}
+            </ol>
+          )
+        }
+      </div>
+
+      {
+        entry.image && !entry.diagram && (
+          <div class="frame photo" data-reveal style="--d:120ms">
+            <Image src={img(entry.image)} alt={entry.title} width={900} densities={[1, 2]} />
+          </div>
+        )
+      }
+
+      <aside class="side" data-reveal style="--d:160ms">
+        <h2 class="mono">{meta.hubTitle}</h2>
+        <ul>
+          {
+            group.map((g, n) => (
+              <li>
+                <a href={`/${g.slug}/`} aria-current={g.slug === entry.slug ? 'page' : undefined}>
+                  <span class="mono">{String(n + 1).padStart(2, '0')}</span>
+                  {g.short}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  {
+    entry.sections && (
+      <section class="section section--alt">
+        <div class="wrap grid grid--3">
+          {entry.sections.map((s, n) => (
+            <article class="card" data-reveal style={`--d:${n * 80}ms`}>
+              <span class="idx">{s.lead}</span>
+              <h2 class="big">{s.title}</h2>
+              <p>{s.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    entry.image && entry.diagram && (
+      <section class="section section--paper">
+        <div class="wrap">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow">Process flow</span>
+            <h2>{entry.title} flow diagram</h2>
+          </div>
+          <figure class="sheet" data-reveal>
+            <Image src={img(entry.image)} alt={`${entry.title} process flow diagram`} width={1400} densities={[1, 2]} />
+            <figcaption>
+              <span>ENN Engineers · {entry.short}</span>
+              <span>ENN PT3 technology</span>
+            </figcaption>
+          </figure>
+          {entry.extraImage && (
+            <figure class="sheet extra" data-reveal>
+              <Image src={img(entry.extraImage)} alt={`${entry.title} product tree`} width={1400} densities={[1, 2]} />
+              <figcaption>
+                <span>Palm oil fractionation product tree</span>
+                <span>IV = iodine value</span>
+              </figcaption>
+            </figure>
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  <nav class="pager wrap" aria-label="More pages">
+    {
+      prev ? (
+        <a href={`/${prev.slug}/`}>
+          <span class="mono">← Previous</span>
+          <strong>{prev.short}</strong>
+        </a>
+      ) : (
+        <span />
+      )
+    }
+    {
+      next ? (
+        <a class="next" href={`/${next.slug}/`}>
+          <span class="mono">Next →</span>
+          <strong>{next.short}</strong>
+        </a>
+      ) : (
+        <span />
+      )
+    }
+  </nav>
+
+  <CTA />
+</Base>
+
+<style>
+  .body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 260px;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+  .body--solo {
+    grid-template-columns: minmax(0, 1fr) 260px;
+  }
+  .prose p:first-child {
+    font-size: 1.2rem;
+    color: var(--text);
+  }
+  .prose p {
+    color: #b9c5d8;
+  }
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 0.6rem;
+  }
+  .steps li {
+    display: flex;
+    gap: 0.8rem;
+    align-items: baseline;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: rgb(255 255 255 / 0.02);
+    font-weight: 500;
+  }
+  .steps .mono {
+    font-size: 0.72rem;
+    color: var(--accent);
+  }
+  .photo {
+    aspect-ratio: 4 / 3;
+  }
+  .side {
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.1rem;
+    background: var(--ink-800);
+  }
+  .side h2 {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0.2rem 0.5rem 0.8rem;
+  }
+  .side ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .side a {
+    display: flex;
+    gap: 0.7rem;
+    align-items: baseline;
+    padding: 0.45rem 0.5rem;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .side a .mono {
+    font-size: 0.68rem;
+  }
+  .side a:hover {
+    color: var(--text);
+    background: rgb(255 255 255 / 0.04);
+  }
+  .side a[aria-current] {
+    color: var(--text);
+    background: color-mix(in srgb, var(--accent) calc(0.12 * 100%), transparent);
+  }
+  .side a[aria-current] .mono {
+    color: var(--accent);
+  }
+  .big {
+    font-size: 2.4rem;
+    color: var(--text);
+  }
+  .sheet {
+    margin: 0;
+  }
+  .sheet img {
+    max-height: 720px;
+    width: auto;
+    max-width: 100%;
+  }
+  .extra {
+    margin-top: 1.25rem;
+  }
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding-top: var(--section);
+  }
+  .pager a {
+    display: grid;
+    gap: 0.3rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    transition: border-color 0.2s ease;
+  }
+  .pager a:hover {
+    border-color: var(--blue);
+  }
+  .pager .next {
+    text-align: right;
+  }
+  .pager .mono {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .pager strong {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.1rem;
+  }
+  @media (max-width: 1180px) {
+    .body:not(.body--solo) {
+      grid-template-columns: 1fr 1fr;
+    }
+    .body:not(.body--solo) .side {
+      grid-column: 1 / -1;
+      position: static;
+    }
+    .body:not(.body--solo) .side ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+    }
+  }
+  @media (max-width: 1000px) {
+    .body,
+    .body--solo {
+      grid-template-columns: 1fr;
+    }
+    .side {
+      position: static;
+    }
+  }
+</style>

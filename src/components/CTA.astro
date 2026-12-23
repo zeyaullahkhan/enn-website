@@ -1,0 +1,64 @@
+---
+import { company } from '../data/site';
+interface Props {
+  title?: string;
+  text?: string;
+}
+const {
+  title = 'Planning a new plant or an upgrade?',
+  text = 'Send us your requirement. Our engineers will come back with a process route and a scope that fits your capacity.',
+} = Astro.props;
+---
+
+<section class="cta">
+  <div class="wrap">
+    <div class="cta__box" data-reveal>
+      <div class="cta__txt">
+        <span class="eyebrow">Send your query</span>
+        <h2>{title}</h2>
+        <p class="lede">{text}</p>
+      </div>
+      <div class="cta__act">
+        <a class="btn" href="/contact-us/">Talk to an engineer <span class="arrow">→</span></a>
+        <a class="mono mail" href={`mailto:${company.email}`}>{company.email}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta {
+    padding-block: var(--section);
+  }
+  .cta__box {
+    border: 1px solid var(--line-strong);
+    border-radius: 24px;
+    padding: clamp(2rem, 5vw, 4rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 2rem;
+    background:
+      radial-gradient(600px 300px at 100% 0%, color-mix(in srgb, var(--accent) calc(0.16 * 100%), transparent), transparent 70%),
+      radial-gradient(600px 300px at 0% 100%, rgb(59 140 240 / 0.2), transparent 70%),
+      var(--ink-800);
+  }
+  .cta__txt {
+    display: grid;
+    gap: 1rem;
+    max-width: 640px;
+  }
+  .cta__act {
+    display: grid;
+    gap: 0.9rem;
+    justify-items: start;
+  }
+  .mail {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .mail:hover {
+    color: var(--accent);
+  }
+</style>

@@ -1,0 +1,327 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import EvSubnav from '../../components/EvSubnav.astro';
+import CTA from '../../components/CTA.astro';
+import { img } from '../../data/site';
+import EvExpertise from '../../components/EvExpertise.astro';
+import { evBase, evObjectives, evCertification, evTeams, evEhs, evOrg } from '../../data/ev';
+
+const leadership = [
+  { t: 'Industry expertise', d: 'Decades of hands-on experience.' },
+  { t: 'Strategic vision', d: 'Guiding sustainable growth.' },
+  { t: 'Sustainable impact', d: 'Advancing cleaner and greener mobility.' },
+];
+---
+
+<Base
+  theme="ev"
+  title="About the EV Infrastructure Division"
+  description="ENN Engineers is a certified ‘A’ class contractor across three states, carrying EV charging projects from first survey to final handover. Meet the mission, certification and team."
+>
+  <PageHero
+    eyebrow="About the EV division"
+    title="A single roof, from LT line to HT line"
+    lede="ENN Engineers is where innovation meets sustainability — a certified ‘A’ class contractor across three states, built to carry an EV charging project from first survey to final handover."
+    crumbs={[{ label: 'EV Infrastructure', href: evBase }, { label: 'About & Team' }]}
+  />
+  <EvSubnav />
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="prose" data-reveal>
+        <span class="eyebrow">Our mission</span>
+        <h2>Building the backbone of sustainable transportation.</h2>
+        <p>
+          Our mission is to make EV charging simple, accessible and future-ready. With expertise in infrastructure design,
+          installation and support, we empower individuals, businesses and communities to switch to cleaner mobility.
+        </p>
+        <p class="muted">
+          From site survey, to design and supply, to erection — every stage sits inside one accountable team, so nothing
+          gets lost between contractors.
+        </p>
+        <p class="muted">
+          We provide a complete solution for commercial fleet organisations: minimal CAPEX, aiming for minimal OPEX,
+          through good engineering practices under one umbrella. ENN was founded by engineering and business
+          specialists to bridge the gap between technical execution and commercial viability.
+        </p>
+      </div>
+      <div class="frame photo" data-reveal style="--d:120ms">
+        <Image src={img('ev/site-team.jpg')} alt="ENN site team at an EV infrastructure project" width={900} densities={[1, 2]} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">What we’re working toward</span>
+        <h2>Our objectives.</h2>
+        <p class="lede">Driven by purpose. Built for impact. We work every day to build a smarter, safer and more sustainable future.</p>
+      </div>
+      <div class="grid grid--3 four">
+        {
+          evObjectives.map((o, i) => (
+            <div class="card" data-reveal style={`--d:${i * 70}ms`}>
+              <span class="idx">0{i + 1}</span>
+              <h3>{o.t}</h3>
+              <p>{o.d}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="frame photo" data-reveal>
+        <Image src={img('ev/field/site-07.jpg')} alt="Steel canopy erection at an EV depot" width={900} height={620} fit="cover" densities={[1, 2]} />
+      </div>
+      <div class="prose" data-reveal style="--d:120ms">
+        <span class="eyebrow">Certification</span>
+        <h2>Certified ‘A’ class contractor, three states.</h2>
+        <p class="muted">
+          Licensed and certified across electrical, civil and shed disciplines — one contractor, one point of
+          accountability for the full scope of an EV charging build.
+        </p>
+        <ol class="cert">
+          {
+            evCertification.map((c, i) => (
+              <li>
+                <span class="mono">0{i + 1}</span>
+                {c}
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="team">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Our team</span>
+        <h2>Our strength lies in our people.</h2>
+        <p class="lede">Engineers, project managers, designers and skilled technicians united by one mission: to build the future of sustainable infrastructure.</p>
+      </div>
+
+      <div class="lead" data-reveal>
+        <div class="frame lead__photo">
+          <Image src={img('misc/managing-director.png')} alt="Mr. Asif Hussain, Managing Director" width={520} densities={[1, 2]} />
+        </div>
+        <div class="lead__txt">
+          <span class="mono role">Co-Founder &amp; Managing Director · MBA, BE</span>
+          <h3>Mr. Asif Hussain</h3>
+          <p class="muted">
+            Vision and leadership driving innovation across EV infrastructure and sustainable mobility. Our leadership
+            brings decades of experience in power distribution, civil works and EV infrastructure, ensuring every project
+            is delivered with excellence, safety and innovation.
+          </p>
+          <ul class="chips">
+            {leadership.map((l) => <li title={l.d}>{l.t}</li>)}
+          </ul>
+        </div>
+      </div>
+
+      <div class="second" data-reveal>
+        <span class="mono role">Co-Founder &amp; Director · BBA</span>
+        <h3>Mr. Arif Hussain</h3>
+      </div>
+
+      <h3 class="sub-h" data-reveal>Our expertise</h3>
+      <EvExpertise />
+
+      <h3 class="sub-h" data-reveal>Departments</h3>
+      <dl class="org" data-reveal>
+        {
+          evOrg.map((o) => (
+            <div>
+              <dt>{o.t}</dt>
+              <dd>{o.n}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <h3 class="sub-h" data-reveal>How the teams work</h3>
+      <div class="grid grid--2 teams">
+        {
+          evTeams.map((t, i) => (
+            <article class="card" data-reveal style={`--d:${(i % 2) * 80}ms`}>
+              <span class="idx">{t.tag}</span>
+              <h3>{t.t}</h3>
+              <p>{t.d}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ehs">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">The Guardian Protocol · EHS commitment</span>
+        <h2>Committed to human life, mother earth and the environment.</h2>
+      </div>
+      <div class="grid grid--3">
+        {
+          evEhs.pledges.map((o, i) => (
+            <div class="card" data-reveal style={`--d:${i * 70}ms`}>
+              <span class="idx">0{i + 1}</span>
+              <h3>{o.t}</h3>
+              <p>{o.d}</p>
+            </div>
+          ))
+        }
+      </div>
+      <h3 class="sub-h" data-reveal>Safety equipment held for site work</h3>
+      <dl class="org kit" data-reveal>
+        {
+          evEhs.kit.map((o) => (
+            <div>
+              <dt>{o.t}</dt>
+              <dd>{o.d}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap split">
+      <div class="prose" data-reveal>
+        <span class="eyebrow">Suppliers &amp; partners</span>
+        <h2>Quality projects start with quality materials.</h2>
+        <p class="muted">
+          We collaborate with certified, reputed vendors for electrical equipment, and source high-grade steel, roofing
+          sheets and prefabricated materials for our sheds. Our LT panels are self-manufactured.
+        </p>
+        <a class="btn btn--ghost" href="/contact-us/">Become a partner <span class="arrow">→</span></a>
+      </div>
+      <div class="frame photo" data-reveal style="--d:120ms">
+        <Image src={img('ev/field/site-11.jpg')} alt="Fabricated steel members ready for a shed build" width={900} height={620} fit="cover" densities={[1, 2]} />
+      </div>
+    </div>
+  </section>
+
+  <CTA title="Behind every installation is an accountable team." text="Engineers, designers and site crews, ready to take your EV site from survey to handover." />
+</Base>
+
+<style>
+  .photo {
+    aspect-ratio: 16 / 11;
+  }
+  .four {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  }
+  .prose .btn {
+    justify-self: start;
+    margin-top: 0.5rem;
+  }
+  .cert {
+    list-style: none;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .cert li {
+    display: grid;
+    grid-template-columns: 2.2rem 1fr;
+    align-items: baseline;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-size: 0.95rem;
+  }
+  .cert .mono {
+    font-size: 0.72rem;
+    color: var(--accent);
+  }
+  .lead {
+    display: grid;
+    grid-template-columns: minmax(0, 260px) 1fr;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+    padding: 1.25rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 20px;
+    background: var(--ink-900);
+    margin-bottom: 1.1rem;
+  }
+  .lead__photo {
+    aspect-ratio: 1;
+  }
+  .lead__txt {
+    display: grid;
+    gap: 0.8rem;
+    justify-items: start;
+  }
+  .lead h3 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+  }
+  .role {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .second {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 1.2rem;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--ink-900);
+  }
+  .second h3 {
+    font-size: 1.25rem;
+    order: -1;
+  }
+  .sub-h {
+    font-size: 1.15rem;
+    margin: 2.5rem 0 1rem;
+  }
+  .org {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: 0.75rem;
+  }
+  .org div {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 1rem 1.1rem;
+    display: grid;
+    gap: 0.35rem;
+    align-content: start;
+    background: var(--ink-900);
+  }
+  .org dt {
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+  .org dd {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  .kit {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  }
+  .teams .idx {
+    text-transform: uppercase;
+  }
+  @media (max-width: 640px) {
+    .lead {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

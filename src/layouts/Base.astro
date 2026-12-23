@@ -1,0 +1,118 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { company } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  theme?: 'default' | 'ev';
+}
+const { title, description = company.description, theme = 'default' } = Astro.props;
+const fullTitle = title ? `${title} | ${company.short}` : `${company.short} | ${company.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="theme-color" content={theme === 'ev' ? '#08141a' : '#0a1220'} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={company.name} />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body data-theme={theme}>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              e.target.classList.add('in');
+              io.unobserve(e.target);
+            }
+          }
+        },
+        { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+      );
+      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+
+      /* Count-up numbers: any [data-count] element counts from 0 to its value when it scrolls into view.
+         Prefix, suffix and thousands separators are kept; text with no number (e.g. "A-Class") is left alone. */
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const counters = [...document.querySelectorAll<HTMLElement>('[data-count]')]
+        .map((el) => {
+          const m = (el.textContent ?? '').match(/^(\D*)(\d[\d,]*)(.*)$/);
+          if (!m) return null;
+          const to = Number(m[2].replace(/,/g, ''));
+          const fmt = (n: number) => (m[2].includes(',') ? n.toLocaleString('en-IN') : String(n));
+          /* reserve the final width so the layout does not shift while counting */
+          el.style.display = 'inline-block';
+          el.style.minWidth = `${el.getBoundingClientRect().width}px`;
+          return { el, to, show: (n: number) => (el.textContent = m[1] + fmt(n) + m[3]) };
+        })
+        .filter((c) => c !== null);
+      if (!calm && counters.length) {
+        const run = (c: (typeof counters)[number]) => {
+          const t0 = performance.now();
+          const ms = 1800;
+          const tick = (t: number) => {
+            const k = Math.min(1, (t - t0) / ms);
+            c.show(Math.round(c.to * (1 - Math.pow(1 - k, 3))));
+            if (k < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        };
+        const cio = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (!e.isIntersecting) continue;
+              const c = counters.find((x) => x.el === e.target);
+              if (c) run(c);
+              cio.unobserve(e.target);
+            }
+          },
+          { threshold: 0.6 },
+        );
+        counters.forEach((c) => {
+          c.show(0);
+          cio.observe(c.el);
+        });
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    background: var(--accent);
+    color: var(--ink-950);
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+  .skip:focus {
+    top: 1rem;
+  }
+</style>

@@ -1,0 +1,335 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import EvSubnav from '../../components/EvSubnav.astro';
+import CTA from '../../components/CTA.astro';
+import { img } from '../../data/site';
+import EvClients from '../../components/EvClients.astro';
+import { evBase, disciplines, evPhases, evCases, evOutcomes, evStates, evHandover } from '../../data/ev';
+---
+
+<Base
+  theme="ev"
+  title="EV Infrastructure Projects"
+  description="How ENN Engineers delivers EV charging infrastructure from start to finish: scope of work, five-phase execution plan and depot-scale case studies in Patna and Chandigarh."
+>
+  <PageHero
+    eyebrow="Project report"
+    title="EV charging infrastructure, start to finish"
+    lede="The design, supply, installation and commissioning of EV charging infrastructure supporting the transition to clean, sustainable mobility — covering the electrical, civil and structural works that make it reliable and future-ready."
+    crumbs={[{ label: 'EV Infrastructure', href: evBase }, { label: 'Projects' }]}
+  />
+  <EvSubnav />
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="prose" data-reveal>
+        <span class="eyebrow">01 / Project overview</span>
+        <h2>One project, three work-streams.</h2>
+        <p class="lede">
+          Every EV charging build we run covers electrical, civil and structural works together, so a site is genuinely
+          reliable, safe and ready for the next generation of chargers — not just wired, but engineered.
+        </p>
+        <ul class="chips">
+          <li>Electrical</li>
+          <li>Civil</li>
+          <li>Structural</li>
+        </ul>
+      </div>
+      <div class="frame photo" data-reveal style="--d:120ms">
+        <Image src={img('ev/charging-bay.jpg')} alt="Commissioned EV charging bay" width={900} densities={[1, 2]} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">02 / Scope of work</span>
+        <h2>What’s inside every build.</h2>
+      </div>
+      <div class="grid grid--3">
+        {
+          disciplines.map((d, i) => (
+            <a class="card" href={`${evBase}services/#${d.id}`} data-reveal style={`--d:${(i % 3) * 70}ms`}>
+              <span class="idx">D/0{i + 1}</span>
+              <h3>{d.title}</h3>
+              <p>{d.summary}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">03 / Execution plan</span>
+        <h2>Five phases, one handover.</h2>
+      </div>
+      <ol class="phases">
+        {
+          evPhases.map((p, i) => (
+            <li data-reveal style={`--d:${i * 70}ms`}>
+              <span class="mono">PH 0{i + 1}</span>
+              <h3>{p.t}</h3>
+              <p class="muted">{p.d}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">04 / Case studies</span>
+        <h2>Executing high-capacity transit infrastructure.</h2>
+        <p class="lede">Two depot-scale builds for interstate electric bus fleets, engineered for heavy-duty, continuous commercial use.</p>
+      </div>
+      <div class="cases">
+        {
+          evCases.map((c) => (
+            <article class="case" data-reveal>
+              <div class="case__img">
+                <Image src={img(c.image)} alt={`${c.name} concept drawing`} width={900} densities={[1, 2]} />
+              </div>
+              <div class="case__txt">
+                <span class="mono place">{c.place}</span>
+                <h3>{c.name}</h3>
+                <dl>
+                  {c.specs.map((s) => (
+                    <div>
+                      <dt class="mono">{s.k}</dt>
+                      <dd>{s.v}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">05 / Outcomes &amp; benefits</span>
+        <h2>What a finished site delivers.</h2>
+      </div>
+      <div class="grid grid--3 four">
+        {
+          evOutcomes.map((o, i) => (
+            <div class="card" data-reveal style={`--d:${i * 70}ms`}>
+              <span class="idx">0{i + 1}</span>
+              <h3>{o.t}</h3>
+              <p>{o.d}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">06 / Handover protocol</span>
+        <h2>What you receive at handover.</h2>
+      </div>
+      <div class="grid grid--3">
+        {
+          evHandover.map((o, i) => (
+            <div class="card" data-reveal style={`--d:${i * 70}ms`}>
+              <span class="idx">0{i + 1}</span>
+              <h3>{o.t}</h3>
+              <p>{o.d}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">07 / Deployment</span>
+        <h2>11,200 slow and 2,173 fast charge points installed.</h2>
+        <p class="lede">Units delivered per client, across {evStates.length} states and territories.</p>
+      </div>
+      <EvClients />
+      <div class="states" data-reveal>
+        <span class="mono">Pan-India presence</span>
+        <ul class="chips">
+          {evStates.map((st) => <li>{st}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <CTA title="Start with a survey." text="Behind every installation is an accountable team of engineers, designers and site crews. Tell us about your site." />
+</Base>
+
+<style>
+  .states {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    display: grid;
+    gap: 0.9rem;
+  }
+  .states .mono {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .photo {
+    aspect-ratio: 4 / 3;
+  }
+  .phases {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    border-top: 2px solid var(--accent);
+  }
+  .phases li {
+    padding: 1.5rem 1.25rem 0.5rem 0;
+    display: grid;
+    gap: 0.6rem;
+    align-content: start;
+    position: relative;
+  }
+  .phases li + li {
+    padding-left: 1.25rem;
+    border-left: 1px solid var(--line);
+  }
+  .phases li::before {
+    content: '';
+    position: absolute;
+    top: -7px;
+    left: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--ink-900);
+    border: 2px solid var(--accent);
+  }
+  .phases li + li::before {
+    left: -6px;
+  }
+  .phases .mono {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+  }
+  .phases h3 {
+    font-size: 1.1rem;
+  }
+  .phases p {
+    font-size: 0.9rem;
+  }
+  @media (max-width: 900px) {
+    .phases {
+      grid-template-columns: 1fr;
+      border-top: 0;
+      border-left: 2px solid var(--accent);
+    }
+    .phases li,
+    .phases li + li {
+      padding: 0 0 1.75rem 1.5rem;
+      border-left: 0;
+    }
+    .phases li::before,
+    .phases li + li::before {
+      top: 4px;
+      left: -7px;
+    }
+  }
+
+  .cases {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .case {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--ink-900);
+  }
+  .case__img {
+    background: #fff;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+  }
+  .case__txt {
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    display: grid;
+    gap: 0.6rem;
+    align-content: center;
+  }
+  .place {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .case h3 {
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+  }
+  .case dl {
+    margin: 1rem 0 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.1rem 1.5rem;
+  }
+  .case dt {
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.25rem;
+  }
+  .case dd {
+    margin: 0;
+    font-weight: 500;
+  }
+  @media (max-width: 800px) {
+    .case {
+      grid-template-columns: 1fr;
+    }
+    .case dl {
+      grid-template-columns: 1fr;
+    }
+  }
+  .four {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  }
+  .delivered {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    color: var(--text);
+    display: grid;
+    gap: 0.5rem;
+  }
+  .delivered span {
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.7rem;
+  }
+</style>

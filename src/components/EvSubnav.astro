@@ -1,0 +1,80 @@
+---
+import { evPages } from '../data/ev';
+const path = Astro.url.pathname;
+---
+
+<nav class="sub" aria-label="EV infrastructure">
+  <div class="wrap sub__in">
+    <span class="mono tag"><i></i>EV &amp; power infrastructure</span>
+    <ul>
+      {
+        evPages.map((p) => (
+          <li>
+            <a href={p.href} aria-current={path === p.href ? 'page' : undefined}>{p.short}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</nav>
+
+<style>
+  .sub {
+    border-bottom: 1px solid var(--line);
+    background: var(--ink-950);
+  }
+  .sub__in {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 52px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    white-space: nowrap;
+  }
+  .tag i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+  }
+  ul {
+    list-style: none;
+    display: flex;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+  }
+  a {
+    display: block;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  a:hover {
+    color: var(--text);
+  }
+  a[aria-current] {
+    color: var(--ink-950);
+    background: var(--accent);
+    font-weight: 600;
+  }
+  @media (max-width: 700px) {
+    .tag {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,723 @@
+[
+ {
+  "file": "images/CASi-SmartBox-Wide-1.jpeg",
+  "source": "https://ennengineers.com/wp-content/uploads/2026/04/CASi-SmartBox-Wide-1.jpeg",
+  "used_on": [
+   "31036-2"
+  ],
+  "ok": true,
+  "bytes": 371084
+ },
+ {
+  "file": "logo/eneginners.png",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/03/eneginners.png",
+  "used_on": [
+   "31036-2",
+   "about",
+   "architecture",
+   "bakery-shortening",
+   "cement",
+   "contact-us",
+   "continuous-bleaching",
+   "continuous-de-acidification-cum-de-odorization",
+   "continuous-degumming-neutralizing-washing",
+   "de-waxing",
+   "engineering-design",
+   "epc-pmc-edc",
+   "esterification",
+   "fertilizer",
+   "fractionation",
+   "gallery",
+   "home",
+   "hydrogenation",
+   "inter-esterification",
+   "margarine",
+   "plant-maintenance",
+   "plant-operation",
+   "portfolio",
+   "power",
+   "refining",
+   "steel"
+  ],
+  "ok": true,
+  "bytes": 167653
+ },
+ {
+  "file": "images/plant-maintenance-slide3.png",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/07/plant-maintenance-slide3.png",
+  "used_on": [
+   "plant-maintenance"
+  ],
+  "ok": true,
+  "bytes": 74312
+ },
+ {
+  "file": "images/plant-operations-and-service-team.jpg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/07/plant-operations-and-service-team.jpg",
+  "used_on": [
+   "plant-operation"
+  ],
+  "ok": true,
+  "bytes": 80214
+ },
+ {
+  "file": "images/159802300_s_0x0_27a.jpg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/07/159802300_s_0x0_27a.jpg",
+  "used_on": [
+   "epc-pmc-edc"
+  ],
+  "ok": true,
+  "bytes": 58293
+ },
+ {
+  "file": "images/epc.jpg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/07/epc.jpg",
+  "used_on": [
+   "epc-pmc-edc"
+  ],
+  "ok": true,
+  "bytes": 15359
+ },
+ {
+  "file": "images/edc_-engineering_blue-instruments-on-desk.jpg",
+  "source": "https://ennengineers.com/wp-content/uploads/elementor/thumbs/edc_-engineering_blue-instruments-on-desk-qrmsg7c1figis63k9ye45e99xpjeapnhqotxdg6to8.jpg",
+  "used_on": [
+   "epc-pmc-edc"
+  ],
+  "ok": true,
+  "bytes": 34324
+ },
+ {
+  "file": "images/civil-engineering-design.jpg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/07/civil-engineering-design.jpg",
+  "used_on": [
+   "engineering-design"
+  ],
+  "ok": true,
+  "bytes": 138098
+ },
+ {
+  "file": "images/ferti.jpg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/07/ferti.jpg",
+  "used_on": [
+   "fertilizer"
+  ],
+  "ok": true,
+  "bytes": 120406
+ },
+ {
+  "file": "images/cement.webp",
+  "source": "https://ennengineers.com/wp-content/uploads/elementor/thumbs/cement-qrlbjfa2hgiuenvhccsn3413h3xe569fp0cddaurog.webp",
+  "used_on": [
+   "cement"
+  ],
+  "ok": true,
+  "bytes": 54112
+ },
+ {
+  "file": "images/steel.jpg",
+  "source": "https://ennengineers.com/wp-content/uploads/elementor/thumbs/steel-qrlbch8zdlmiyd32zpw15ygb23l7bkobws5z8vvdco.jpg",
+  "used_on": [
+   "steel"
+  ],
+  "ok": true,
+  "bytes": 47769
+ },
+ {
+  "file": "images/power.webp",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/07/power.webp",
+  "used_on": [
+   "power"
+  ],
+  "ok": true,
+  "bytes": 87368
+ },
+ {
+  "file": "images/architecture.jpg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/07/architecture.jpg",
+  "used_on": [
+   "architecture"
+  ],
+  "ok": true,
+  "bytes": 204921
+ },
+ {
+  "file": "images/maragine.jpg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/07/maragine.jpg",
+  "used_on": [
+   "margarine"
+  ],
+  "ok": true,
+  "bytes": 131722
+ },
+ {
+  "file": "images/bakery.jpg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/07/bakery.jpg",
+  "used_on": [
+   "bakery-shortening"
+  ],
+  "ok": true,
+  "bytes": 85994
+ },
+ {
+  "file": "images/Esterification.jpg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/07/Esterification.jpg",
+  "used_on": [
+   "esterification"
+  ],
+  "ok": true,
+  "bytes": 99104
+ },
+ {
+  "file": "images/inter.jpg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/07/inter.jpg",
+  "used_on": [
+   "inter-esterification"
+  ],
+  "ok": true,
+  "bytes": 73501
+ },
+ {
+  "file": "docs/Enn-Engineers-Presentation-Fi-1.pdf",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/07/Enn-Engineers-Presentation-Fi-1.pdf",
+  "used_on": [
+   "hydrogenation"
+  ],
+  "ok": false,
+  "bytes": 0
+ },
+ {
+  "file": "images/frzction1.jpg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/07/frzction1.jpg",
+  "used_on": [
+   "fractionation"
+  ],
+  "ok": true,
+  "bytes": 104754
+ },
+ {
+  "file": "images/frzction2.png",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/07/frzction2.png",
+  "used_on": [
+   "fractionation"
+  ],
+  "ok": true,
+  "bytes": 23853
+ },
+ {
+  "file": "images/de-waxing.jpg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/07/de-waxing.jpg",
+  "used_on": [
+   "de-waxing"
+  ],
+  "ok": true,
+  "bytes": 75695
+ },
+ {
+  "file": "images/de-bleaching.jpg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/07/de-bleaching.jpg",
+  "used_on": [
+   "continuous-de-acidification-cum-de-odorization",
+   "continuous-degumming-neutralizing-washing"
+  ],
+  "ok": true,
+  "bytes": 126272
+ },
+ {
+  "file": "images/contuinous.jpg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/07/contuinous.jpg",
+  "used_on": [
+   "continuous-bleaching"
+  ],
+  "ok": true,
+  "bytes": 95929
+ },
+ {
+  "file": "images/Enn-Engineers-Presentation-F.png",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/07/Enn-Engineers-Presentation-F.png",
+  "used_on": [
+   "refining"
+  ],
+  "ok": true,
+  "bytes": 348823
+ },
+ {
+  "file": "gallery/WhatsApp-Image-2026-04-09-at-11.33.26-1.jpeg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/02/WhatsApp-Image-2026-04-09-at-11.33.26-1.jpeg",
+  "used_on": [
+   "gallery"
+  ],
+  "ok": true,
+  "bytes": 151788
+ },
+ {
+  "file": "gallery/WhatsApp-Image-2026-04-09-at-11.33.26.jpeg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/02/WhatsApp-Image-2026-04-09-at-11.33.26.jpeg",
+  "used_on": [
+   "gallery"
+  ],
+  "ok": true,
+  "bytes": 118329
+ },
+ {
+  "file": "gallery/WhatsApp-Image-2026-04-09-at-11.45.56.jpeg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/02/WhatsApp-Image-2026-04-09-at-11.45.56.jpeg",
+  "used_on": [
+   "gallery"
+  ],
+  "ok": true,
+  "bytes": 125999
+ },
+ {
+  "file": "gallery/WhatsApp-Image-2026-04-09-at-11.37.22-1.jpeg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/02/WhatsApp-Image-2026-04-09-at-11.37.22-1.jpeg",
+  "used_on": [
+   "gallery"
+  ],
+  "ok": true,
+  "bytes": 79025
+ },
+ {
+  "file": "gallery/WhatsApp-Image-2026-04-09-at-11.34.03.jpeg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/02/WhatsApp-Image-2026-04-09-at-11.34.03.jpeg",
+  "used_on": [
+   "gallery"
+  ],
+  "ok": true,
+  "bytes": 111777
+ },
+ {
+  "file": "gallery/WhatsApp-Image-2026-04-09-at-11.37.21-2.jpeg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/02/WhatsApp-Image-2026-04-09-at-11.37.21-2.jpeg",
+  "used_on": [
+   "gallery"
+  ],
+  "ok": true,
+  "bytes": 159420
+ },
+ {
+  "file": "gallery/WhatsApp-Image-2026-04-09-at-11.37.21.jpeg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/02/WhatsApp-Image-2026-04-09-at-11.37.21.jpeg",
+  "used_on": [
+   "gallery"
+  ],
+  "ok": true,
+  "bytes": 158034
+ },
+ {
+  "file": "gallery/WhatsApp-Image-2026-04-09-at-11.34.03-1.jpeg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/02/WhatsApp-Image-2026-04-09-at-11.34.03-1.jpeg",
+  "used_on": [
+   "gallery"
+  ],
+  "ok": true,
+  "bytes": 232949
+ },
+ {
+  "file": "gallery/WhatsApp-Image-2026-04-09-at-11.33.27.jpeg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/02/WhatsApp-Image-2026-04-09-at-11.33.27.jpeg",
+  "used_on": [
+   "gallery"
+  ],
+  "ok": true,
+  "bytes": 160839
+ },
+ {
+  "file": "gallery/WhatsApp-Image-2026-04-09-at-11.37.19.jpeg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/02/WhatsApp-Image-2026-04-09-at-11.37.19.jpeg",
+  "used_on": [
+   "gallery"
+  ],
+  "ok": true,
+  "bytes": 183345
+ },
+ {
+  "file": "gallery/WhatsApp-Image-2026-04-09-at-11.36.12.jpeg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/02/WhatsApp-Image-2026-04-09-at-11.36.12.jpeg",
+  "used_on": [
+   "gallery"
+  ],
+  "ok": true,
+  "bytes": 117748
+ },
+ {
+  "file": "gallery/WhatsApp-Image-2026-04-09-at-11.34.04.jpeg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/02/WhatsApp-Image-2026-04-09-at-11.34.04.jpeg",
+  "used_on": [
+   "gallery"
+  ],
+  "ok": true,
+  "bytes": 295353
+ },
+ {
+  "file": "gallery/WhatsApp-Image-2026-04-09-at-11.37.19-1.jpeg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/02/WhatsApp-Image-2026-04-09-at-11.37.19-1.jpeg",
+  "used_on": [
+   "gallery"
+  ],
+  "ok": true,
+  "bytes": 214029
+ },
+ {
+  "file": "gallery/WhatsApp-Image-2026-04-09-at-11.33.24.jpeg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/02/WhatsApp-Image-2026-04-09-at-11.33.24.jpeg",
+  "used_on": [
+   "gallery"
+  ],
+  "ok": true,
+  "bytes": 142088
+ },
+ {
+  "file": "gallery/WhatsApp-Image-2026-04-09-at-11.34.04-1.jpeg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/02/WhatsApp-Image-2026-04-09-at-11.34.04-1.jpeg",
+  "used_on": [
+   "gallery"
+  ],
+  "ok": true,
+  "bytes": 282271
+ },
+ {
+  "file": "gallery/WhatsApp-Image-2026-04-09-at-11.38.54.jpeg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/02/WhatsApp-Image-2026-04-09-at-11.38.54.jpeg",
+  "used_on": [
+   "gallery"
+  ],
+  "ok": true,
+  "bytes": 54645
+ },
+ {
+  "file": "gallery/WhatsApp-Image-2026-04-09-at-11.37.22.jpeg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/02/WhatsApp-Image-2026-04-09-at-11.37.22.jpeg",
+  "used_on": [
+   "gallery"
+  ],
+  "ok": true,
+  "bytes": 115175
+ },
+ {
+  "file": "gallery/WhatsApp-Image-2026-04-09-at-11.37.21-1.jpeg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/02/WhatsApp-Image-2026-04-09-at-11.37.21-1.jpeg",
+  "used_on": [
+   "gallery"
+  ],
+  "ok": true,
+  "bytes": 205653
+ },
+ {
+  "file": "gallery/WhatsApp-Image-2026-04-09-at-11.33.22.jpeg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/02/WhatsApp-Image-2026-04-09-at-11.33.22.jpeg",
+  "used_on": [
+   "gallery"
+  ],
+  "ok": true,
+  "bytes": 160213
+ },
+ {
+  "file": "gallery/WhatsApp-Image-2026-04-09-at-11.34.02.jpeg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/02/WhatsApp-Image-2026-04-09-at-11.34.02.jpeg",
+  "used_on": [
+   "gallery"
+  ],
+  "ok": true,
+  "bytes": 92951
+ },
+ {
+  "file": "gallery/WhatsApp-Image-2026-04-09-at-11.33.26-2.jpeg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/02/WhatsApp-Image-2026-04-09-at-11.33.26-2.jpeg",
+  "used_on": [
+   "gallery"
+  ],
+  "ok": true,
+  "bytes": 168351
+ },
+ {
+  "file": "gallery/WhatsApp-Image-2026-04-09-at-11.37.20.jpeg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/02/WhatsApp-Image-2026-04-09-at-11.37.20.jpeg",
+  "used_on": [
+   "gallery"
+  ],
+  "ok": true,
+  "bytes": 157810
+ },
+ {
+  "file": "gallery/WhatsApp-Image-2026-04-09-at-11.33.26-3.jpeg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/02/WhatsApp-Image-2026-04-09-at-11.33.26-3.jpeg",
+  "used_on": [
+   "gallery"
+  ],
+  "ok": true,
+  "bytes": 142633
+ },
+ {
+  "file": "gallery/WhatsApp-Image-2026-04-09-at-11.37.22-2.jpeg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/02/WhatsApp-Image-2026-04-09-at-11.37.22-2.jpeg",
+  "used_on": [
+   "gallery"
+  ],
+  "ok": true,
+  "bytes": 124466
+ },
+ {
+  "file": "gallery/WhatsApp-Image-2026-04-09-at-11.37.20-2.jpeg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/02/WhatsApp-Image-2026-04-09-at-11.37.20-2.jpeg",
+  "used_on": [
+   "gallery"
+  ],
+  "ok": true,
+  "bytes": 220472
+ },
+ {
+  "file": "docs/Enn-Engineers-Presentation-Fi.pdf",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/06/Enn-Engineers-Presentation-Fi.pdf",
+  "used_on": [
+   "gallery",
+   "home"
+  ],
+  "ok": false,
+  "bytes": 0
+ },
+ {
+  "file": "images/3.jpg",
+  "source": "https://ennengineers.com/wp-content/uploads/2026/04/3.jpg",
+  "used_on": [
+   "home"
+  ],
+  "ok": true,
+  "bytes": 137846
+ },
+ {
+  "file": "images/Untitled-design-3.png",
+  "source": "https://ennengineers.com/wp-content/uploads/2026/04/Untitled-design-3.png",
+  "used_on": [
+   "home"
+  ],
+  "ok": true,
+  "bytes": 626706
+ },
+ {
+  "file": "theme-shapes/our_goal_right_shape.png",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/02/our_goal_right_shape.png",
+  "used_on": [
+   "home"
+  ],
+  "ok": true,
+  "bytes": 28134
+ },
+ {
+  "file": "images/6.jpg",
+  "source": "https://ennengineers.com/wp-content/uploads/2026/04/6.jpg",
+  "used_on": [
+   "home"
+  ],
+  "ok": true,
+  "bytes": 49118
+ },
+ {
+  "file": "images/2.jpg",
+  "source": "https://ennengineers.com/wp-content/uploads/2026/04/2.jpg",
+  "used_on": [
+   "home"
+  ],
+  "ok": true,
+  "bytes": 62745
+ },
+ {
+  "file": "images/1.jpg",
+  "source": "https://ennengineers.com/wp-content/uploads/2026/04/1.jpg",
+  "used_on": [
+   "home"
+  ],
+  "ok": true,
+  "bytes": 53646
+ },
+ {
+  "file": "images/4.jpg",
+  "source": "https://ennengineers.com/wp-content/uploads/2026/04/4.jpg",
+  "used_on": [
+   "about",
+   "home"
+  ],
+  "ok": true,
+  "bytes": 75735
+ },
+ {
+  "file": "images/5.jpg",
+  "source": "https://ennengineers.com/wp-content/uploads/2026/04/5.jpg",
+  "used_on": [
+   "home"
+  ],
+  "ok": true,
+  "bytes": 71646
+ },
+ {
+  "file": "theme-shapes/about-h3-shape2.png",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/01/about-h3-shape2.png",
+  "used_on": [
+   "home"
+  ],
+  "ok": true,
+  "bytes": 13239
+ },
+ {
+  "file": "images/7.jpg",
+  "source": "https://ennengineers.com/wp-content/uploads/2026/04/7.jpg",
+  "used_on": [
+   "home"
+  ],
+  "ok": true,
+  "bytes": 56570
+ },
+ {
+  "file": "images/BEHIND-MD-SIR-r7715fszn40gb8wa7r65k223jdvonb0seii9lf7xc8.jpg",
+  "source": "https://ennengineers.com/wp-content/uploads/elementor/thumbs/BEHIND-MD-SIR-r7715fszn40gb8wa7r65k223jdvonb0seii9lf7xc8.jpg",
+  "used_on": [
+   "home"
+  ],
+  "ok": true,
+  "bytes": 46857
+ },
+ {
+  "file": "images/db3378c0-3951-44ae-87ae-bcad386351d3.webp",
+  "source": "https://ennengineers.com/wp-content/uploads/2026/04/db3378c0-3951-44ae-87ae-bcad386351d3.webp",
+  "used_on": [
+   "home"
+  ],
+  "ok": true,
+  "bytes": 9338
+ },
+ {
+  "file": "images/Enn-Edible-Oil-Process-Plant-Profile.jpg",
+  "source": "https://ennengineers.com/wp-content/uploads/2026/04/Enn-Edible-Oil-Process-Plant-Profile.jpg",
+  "used_on": [
+   "contact-us"
+  ],
+  "ok": true,
+  "bytes": 164372
+ },
+ {
+  "file": "images/3.png",
+  "source": "https://ennengineers.com/wp-content/uploads/2026/04/3.png",
+  "used_on": [
+   "about"
+  ],
+  "ok": true,
+  "bytes": 697944
+ },
+ {
+  "file": "images/1630484266849.jpg",
+  "source": "https://ennengineers.com/wp-content/uploads/2026/04/1630484266849.jpg",
+  "used_on": [
+   "about"
+  ],
+  "ok": true,
+  "bytes": 5675
+ },
+ {
+  "file": "images/5.png",
+  "source": "https://ennengineers.com/wp-content/uploads/2026/04/5.png",
+  "used_on": [
+   "about"
+  ],
+  "ok": true,
+  "bytes": 181547
+ },
+ {
+  "file": "images/Untitled-design-2.png",
+  "source": "https://ennengineers.com/wp-content/uploads/2026/04/Untitled-design-2.png",
+  "used_on": [
+   "about"
+  ],
+  "ok": true,
+  "bytes": 212446
+ },
+ {
+  "file": "images/image_0.jpg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/02/image_0.jpg",
+  "used_on": [
+   "about"
+  ],
+  "ok": true,
+  "bytes": 37442
+ },
+ {
+  "file": "images/4.png",
+  "source": "https://ennengineers.com/wp-content/uploads/2026/04/4.png",
+  "used_on": [
+   "about"
+  ],
+  "ok": true,
+  "bytes": 272688
+ },
+ {
+  "file": "images/Untitled-design.png",
+  "source": "https://ennengineers.com/wp-content/uploads/2026/04/Untitled-design.png",
+  "used_on": [
+   "about"
+  ],
+  "ok": true,
+  "bytes": 170187
+ },
+ {
+  "file": "images/Untitled-design-1.png",
+  "source": "https://ennengineers.com/wp-content/uploads/2026/04/Untitled-design-1.png",
+  "used_on": [
+   "about"
+  ],
+  "ok": true,
+  "bytes": 430338
+ },
+ {
+  "file": "images/Untitled-design-scaled.jpg",
+  "source": "https://ennengineers.com/wp-content/uploads/2026/04/Untitled-design-scaled.jpg",
+  "used_on": [
+   "about"
+  ],
+  "ok": true,
+  "bytes": 70296
+ },
+ {
+  "file": "images/video-enagry-bg1.png",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/01/video-enagry-bg1.png",
+  "used_on": [
+   "css-background"
+  ],
+  "ok": true,
+  "bytes": 888931
+ },
+ {
+  "file": "images/map_bg.jpg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/02/map_bg.jpg",
+  "used_on": [
+   "css-background"
+  ],
+  "ok": true,
+  "bytes": 17324
+ },
+ {
+  "file": "images/footer_bg.jpg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/01/footer_bg.jpg",
+  "used_on": [
+   "css-background"
+  ],
+  "ok": true,
+  "bytes": 16436
+ },
+ {
+  "file": "images/ABOUY-US-PAGE-BANNER.jpeg",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/02/ABOUY-US-PAGE-BANNER.jpeg",
+  "used_on": [
+   "css-background"
+  ],
+  "ok": true,
+  "bytes": 429488
+ },
+ {
+  "file": "logo/eneginners-150x150.png",
+  "source": "https://ennengineers.com/wp-content/uploads/2024/03/eneginners-150x150.png",
+  "used_on": [
+   "css-background"
+  ],
+  "ok": true,
+  "bytes": 29115
+ }
+]

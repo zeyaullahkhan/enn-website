@@ -1,0 +1,501 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import EvSubnav from '../../components/EvSubnav.astro';
+import CTA from '../../components/CTA.astro';
+import { img } from '../../data/site';
+import HeroSlides from '../../components/HeroSlides.astro';
+import EvExpertise from '../../components/EvExpertise.astro';
+import EvClients from '../../components/EvClients.astro';
+import { evBase, evStats, evPillars, disciplines, evSafety, evTicker, evSeven } from '../../data/ev';
+
+const site = (n: number) => img(`ev/field/site-${String(n).padStart(2, '0')}.jpg`);
+const shot = (n: string) => img(`ev/photos/${n}.jpg`);
+/* commissioned sites first, then construction progress */
+const field = [
+  shot('car-charging'), shot('chargezone-night'), shot('charger-row'), site(1), shot('power-cabinets'), site(2),
+  shot('charger-night'), site(3), shot('panel-install'), site(4), shot('dc-chargers'), site(5), site(6), site(7),
+  shot('charger-basement'), site(8), site(9), site(10), site(11), site(12),
+];
+/* hero uses only full-resolution site photos; the smaller profile photos sit in the strip below */
+const heroSlides = [
+  { src: img('ev/hero-depot-night.jpg'), pos: '80% 100%' },
+  { src: site(3), pos: '60% 60%' },
+  { src: site(2), pos: '50% 60%' },
+  { src: img('ev/substation.jpg'), pos: '50% 50%' },
+  { src: img('ev/site-team.jpg'), pos: '50% 40%' },
+];
+---
+
+<Base
+  theme="ev"
+  title="EV Charging & Power Infrastructure"
+  description="Single-roof EV charging and power infrastructure from ENN Engineers: design, electrical, civil works, sheds, HT/LT substations and approvals, from site survey to commissioning."
+>
+  <section class="hero">
+    <HeroSlides slides={heroSlides} interval={4000} />
+    <div class="hero__shade"></div>
+    <div class="gridlines"></div>
+    <div class="wrap hero__in">
+      <span class="eyebrow">Single-roof EV &amp; power infrastructure</span>
+      <h1>Powering the future of <em>mobility</em>.</h1>
+      <p class="lede">
+        Smart, reliable and sustainable EV charging infrastructure for a cleaner tomorrow — from site survey to design,
+        supply and erection, all under one roof.
+      </p>
+      <div class="hero__act">
+        <a class="btn" href="/contact-us/">Start a project <span class="arrow">→</span></a>
+        <a class="btn btn--ghost" href={`${evBase}projects/`}>View project scope</a>
+      </div>
+    </div>
+    <div class="wrap">
+      <dl class="stats">
+        {
+          evStats.map((s) => (
+            <div>
+              <dt class="mono" data-count>{s.n}</dt>
+              <dd>{s.l}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <EvSubnav />
+
+  <!-- WHO WE ARE -->
+  <section class="section">
+    <div class="wrap split">
+      <div class="who" data-reveal>
+        <span class="eyebrow">Who we are</span>
+        <h2>Where innovation meets sustainability.</h2>
+        <p class="lede">
+          We specialise in building smart EV charging infrastructure that powers the future of transportation. With the
+          rise of electric vehicles, the need for reliable, efficient and scalable charging has never been greater — and
+          that is exactly what we deliver.
+        </p>
+        <p class="muted">
+          ENN is a single-roof solution provider where client needs are met end to end, from LT to HT line. We are a
+          certified ‘A’ class contractor across three states.
+        </p>
+        <a class="link" href={`${evBase}about/`}>About the EV division →</a>
+      </div>
+      <div class="pillars" data-reveal style="--d:120ms">
+        {
+          evPillars.map((p, i) => (
+            <div class="card">
+              <span class="idx">0{i + 1}</span>
+              <h3>{p.t}</h3>
+              <p>{p.d}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- DISCIPLINES -->
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">What we do</span>
+        <h2>Six disciplines. One accountable team.</h2>
+        <p class="lede">Design, build, protect and connect — every discipline an EV charging site needs, delivered without handing you between contractors.</p>
+      </div>
+      <div class="grid grid--3">
+        {
+          disciplines.map((d, i) => (
+            <a class="disc" href={`${evBase}services/#${d.id}`} data-reveal style={`--d:${(i % 3) * 70}ms`}>
+              <div class="disc__img">
+                <Image src={img(d.image)} alt="" width={640} height={400} fit="cover" densities={[1, 2]} />
+              </div>
+              <div class="disc__txt">
+                <span class="mono idx">D/0{i + 1}</span>
+                <h3>{d.title}</h3>
+                <p class="muted">{d.summary}</p>
+                <span class="link">See discipline →</span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+      <div class="seven" data-reveal>
+        <span class="mono">Seven engineering disciplines under one umbrella</span>
+        <ul class="chips">
+          {evSeven.map((d) => <li>{d}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIELD -->
+  <section class="section field">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Snapshots from the field</span>
+        <h2>Installed and operational across India.</h2>
+        <p class="lede">From the charging bay to the substation, the trench and the shed.</p>
+      </div>
+    </div>
+    <div class="strip" data-autoslide="1500" tabindex="0" aria-label="Site photos, sliding automatically; hover to pause">
+      {field.map((f) => <Image src={f} alt="ENN EV infrastructure site" height={420} densities={[1, 2]} />)}
+    </div>
+  </section>
+
+  <!-- SAFETY -->
+  <section class="section section--paper">
+    <div class="wrap split">
+      <figure class="shield" data-reveal>
+        <Image src={shot('car-charging')} alt="Electric car charging at an ENN-built charging station" width={900} height={640} fit="cover" densities={[1, 2]} />
+        <figcaption class="mono">Commissioned fast-charging bay with canopy, bollards and fire point</figcaption>
+      </figure>
+      <div class="safety" data-reveal style="--d:120ms">
+        <span class="eyebrow">Safety first</span>
+        <h2>Powering mobility with protection.</h2>
+        <p class="lede">
+          Safety is not a feature — it is our foundation. Every charging solution we design, build and install follows the
+          highest safety standards.
+        </p>
+        <ul class="safe">
+          {
+            evSafety.map((s) => (
+              <li>
+                <strong>{s.t}</strong>
+                <span>{s.d}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__run">
+      {[...evTicker, ...evTicker].map((t) => <span>{t}</span>)}
+    </div>
+  </div>
+
+  <!-- EXPERTISE -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Our expertise</span>
+        <h2>Four functions, each with a named lead.</h2>
+        <p class="lede">Design, execution, DISCOM liaison and site safety each have one person accountable for them on your project.</p>
+      </div>
+      <EvExpertise />
+    </div>
+  </section>
+
+  <!-- CLIENTS -->
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Trusted by</span>
+        <h2>Engineering partner to India’s largest fleet operators.</h2>
+        <p class="lede">Charging units delivered for each client, across fleet operators, charge-point networks and industrial groups.</p>
+      </div>
+      <EvClients />
+    </div>
+  </section>
+
+  <CTA
+    title="Talk to us about your next EV site."
+    text="Site survey to design, supply and erection. Tell us the site and we will scope the discipline mix it needs."
+  />
+</Base>
+
+<script>
+  /* Field photo strip: advance one photo every N ms, loop at the end, pause while the visitor is using it. */
+  document.querySelectorAll<HTMLElement>('[data-autoslide]').forEach((strip) => {
+    const every = Number(strip.dataset.autoslide) || 1500;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const shots = [...strip.querySelectorAll('img')];
+    let at = 0;
+    let held = false;
+    let seen = false;
+
+    const go = () => {
+      if (held || !seen || document.hidden) return;
+      const end = strip.scrollWidth - strip.clientWidth;
+      at = strip.scrollLeft >= end - 4 ? 0 : at + 1;
+      if (at >= shots.length) at = 0;
+      const pad = parseFloat(getComputedStyle(strip).paddingLeft) || 0;
+      const left = at === 0 ? 0 : Math.min(end, shots[at].offsetLeft - strip.offsetLeft - pad);
+      strip.scrollTo({ left, behavior: calm ? 'auto' : 'smooth' });
+    };
+
+    const hold = (v: boolean) => () => (held = v);
+    strip.addEventListener('pointerenter', hold(true));
+    strip.addEventListener('pointerleave', hold(false));
+    strip.addEventListener('focusin', hold(true));
+    strip.addEventListener('focusout', hold(false));
+    strip.addEventListener('touchstart', hold(true), { passive: true });
+    strip.addEventListener('touchend', () => setTimeout(hold(false), 3000), { passive: true });
+    /* keep the index in step when the visitor scrolls by hand */
+    strip.addEventListener('scrollend', () => {
+      if (!held) return;
+      const pad = parseFloat(getComputedStyle(strip).paddingLeft) || 0;
+      const i = shots.findIndex((s) => s.offsetLeft - strip.offsetLeft - pad >= strip.scrollLeft - 4);
+      at = i < 0 ? 0 : i;
+    });
+    new IntersectionObserver(([e]) => (seen = e.isIntersecting), { threshold: 0.25 }).observe(strip);
+    setInterval(go, every);
+  });
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: min(100svh, 900px);
+    padding-top: calc(var(--header-h) + clamp(3rem, 9vh, 6rem));
+    display: grid;
+    align-content: space-between;
+    gap: clamp(3rem, 7vh, 5rem);
+    overflow: hidden;
+  }
+  .hero :global(.slide) {
+    filter: saturate(0.85);
+  }
+  .hero__shade {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgb(8 20 26 / 0.9) 0%, rgb(8 20 26 / 0.55) 38%, rgb(8 20 26 / 0.1) 75%),
+      linear-gradient(0deg, var(--ink-900) 0%, transparent 22%),
+      radial-gradient(600px 400px at 80% 20%, rgb(58 214 138 / 0.18), transparent 70%);
+  }
+  .hero__in {
+    position: relative;
+    display: grid;
+    gap: 1.6rem;
+    justify-items: start;
+  }
+  .hero h1 {
+    max-width: 13ch;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .hero .lede {
+    color: #c5d6d2;
+    max-width: 54ch;
+  }
+  .hero__act {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .stats {
+    position: relative;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--line-strong);
+  }
+  .stats div {
+    padding: 1.5rem 1.5rem 2rem 0;
+    display: grid;
+    gap: 0.35rem;
+    align-content: start;
+  }
+  .stats div + div {
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--line);
+  }
+  .stats dt {
+    font-size: clamp(1.4rem, 2.8vw, 2.1rem);
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+  .stats dd {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+    max-width: 24ch;
+  }
+  @media (max-width: 760px) {
+    .stats {
+      grid-template-columns: 1fr 1fr;
+    }
+    .stats div:nth-child(3) {
+      padding-left: 0;
+      border-left: 0;
+    }
+    .stats div:nth-child(n + 3) {
+      border-top: 1px solid var(--line);
+    }
+  }
+
+  .who {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+  .pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem;
+  }
+  @media (max-width: 480px) {
+    .pillars {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .disc {
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--ink-900);
+    display: grid;
+    grid-template-rows: auto 1fr;
+    transition:
+      border-color 0.2s ease,
+      transform 0.2s ease;
+  }
+  .disc:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+  }
+  .disc__img {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+  }
+  .disc__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+  .disc:hover img {
+    transform: scale(1.05);
+  }
+  .disc__txt {
+    padding: 1.3rem 1.4rem 1.5rem;
+    display: grid;
+    gap: 0.6rem;
+    align-content: start;
+    justify-items: start;
+  }
+  .idx {
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+  .disc .link {
+    color: var(--accent);
+    margin-top: 0.3rem;
+  }
+
+  .field {
+    padding-bottom: var(--section);
+  }
+  .strip {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    padding-inline: max(var(--gutter), calc((100vw - var(--wrap)) / 2));
+    padding-bottom: 1rem;
+    scrollbar-color: var(--accent) transparent;
+    scrollbar-width: thin;
+  }
+  .strip img {
+    height: clamp(220px, 32vw, 340px);
+    width: auto;
+    max-width: none;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    scroll-snap-align: center;
+    flex: none;
+  }
+
+  .shield {
+    margin: 0;
+    display: grid;
+    gap: 0.7rem;
+  }
+  .shield img {
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 24px 60px -30px rgb(15 26 44 / 0.55);
+  }
+  .shield figcaption {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--paper-muted);
+  }
+  .seven {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    display: grid;
+    gap: 0.9rem;
+  }
+  .seven .mono {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .safety {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .safe {
+    list-style: none;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  .safe li {
+    background: #fff;
+    border: 1px solid rgb(15 26 44 / 0.1);
+    border-left: 3px solid var(--green-deep);
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    display: grid;
+    gap: 0.15rem;
+  }
+  .safe span {
+    font-size: 0.88rem;
+    color: var(--paper-muted);
+  }
+  @media (max-width: 480px) {
+    .safe {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .ticker {
+    overflow: hidden;
+    background: var(--accent);
+    color: var(--ink-950);
+    padding-block: 0.9rem;
+  }
+  .ticker__run {
+    display: flex;
+    gap: 3rem;
+    width: max-content;
+    animation: run 40s linear infinite;
+    font-family: var(--font-display);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .ticker__run span::after {
+    content: '⚡';
+    margin-left: 3rem;
+  }
+  @keyframes run {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+</style>

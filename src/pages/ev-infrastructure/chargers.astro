@@ -1,0 +1,240 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import EvSubnav from '../../components/EvSubnav.astro';
+import CTA from '../../components/CTA.astro';
+import { img } from '../../data/site';
+import { evBase, evnoaRange, evnoaSpecs, evJourney } from '../../data/ev';
+---
+
+<Base
+  theme="ev"
+  title="evnoa DC Fast Chargers"
+  description="The evnoa DC fast charging range from ENN Engineers: single-gun and dual-gun CCS2 and GB/T chargers from 30 kW to 120 kW, OCPP 1.6J enabled, with up to 95% power efficiency."
+>
+  <PageHero
+    eyebrow="Product · evnoa"
+    title="DC fast charging, from 30 kW to 120 kW"
+    lede="evnoa is ENN’s own DC fast charging range. Single-gun and dual-gun architectures cover wallbox installs through to high-traffic depots, supplied, installed and commissioned by the same team."
+    crumbs={[{ label: 'EV Infrastructure', href: evBase }, { label: 'Chargers' }]}
+  />
+  <EvSubnav />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">The range</span>
+        <h2>Two architectures, one platform.</h2>
+      </div>
+      <div class="range">
+        {
+          evnoaRange.map((r, i) => (
+            <article class="unit" data-reveal style={`--d:${i * 100}ms`}>
+              <div class="unit__img">
+                <Image src={img(r.photo)} alt={`evnoa ${r.name.toLowerCase()} DC fast charger`} height={520} densities={[1, 2]} />
+              </div>
+              <div class="unit__txt">
+                <span class="mono code">Code: {r.code}</span>
+                <h3>{r.name} architecture</h3>
+                <ul>
+                  {r.points.map((p) => <li>{p}</li>)}
+                </ul>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap split">
+      <div class="frame cut" data-reveal>
+        <Image src={img('ev/photos/evnoa-cutaway.jpg')} alt="Cutaway illustration of an evnoa charger showing power, network and protection sections" width={900} densities={[1, 2]} />
+      </div>
+      <div class="specs" data-reveal style="--d:120ms">
+        <span class="eyebrow">Inside every unit</span>
+        <h2>Power efficiency and safety protocols, built in.</h2>
+        <dl>
+          {
+            evnoaSpecs.map((s) => (
+              <div>
+                <dt>
+                  <span class="mono">{s.k}</span>
+                  {s.t}
+                </dt>
+                <dd>{s.d}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Turnkey SITC</span>
+        <h2>From supply to commissioning.</h2>
+        <p class="lede">Supply, installation, testing and commissioning for fleet operators, transport authorities and commercial real estate.</p>
+      </div>
+      <ol class="journey">
+        {
+          evJourney.map((p, i) => (
+            <li data-reveal style={`--d:${i * 70}ms`}>
+              <span class="mono">Phase 0{i + 1}</span>
+              <h3>{p.t}</h3>
+              <p class="muted">{p.d}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <CTA title="Specify chargers for your site." text="Tell us the fleet, the dwell time and the sanctioned load. We will size the charger mix and the power infrastructure behind it." />
+</Base>
+
+<style>
+  .range {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .unit {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) 1fr;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--ink-900);
+  }
+  .unit__img {
+    background: #0b2752;
+    display: grid;
+    place-items: center;
+    min-height: 320px;
+  }
+  .unit__img img {
+    width: 100%;
+    height: 100%;
+    max-height: 420px;
+    object-fit: contain;
+  }
+  .unit__txt {
+    padding: 1.6rem 1.5rem;
+    display: grid;
+    gap: 0.8rem;
+    align-content: center;
+  }
+  .code {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+  .unit ul {
+    list-style: none;
+    margin: 0.3rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.55rem;
+  }
+  .unit li {
+    padding-left: 1.2rem;
+    position: relative;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .unit li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .cut {
+    aspect-ratio: 1771 / 1652;
+  }
+  .specs {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .specs dl {
+    margin: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .specs dl div {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 1rem 1.1rem;
+    display: grid;
+    gap: 0.35rem;
+  }
+  .specs dt {
+    font-family: var(--font-display);
+    font-weight: 600;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.7rem;
+  }
+  .specs dt .mono {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--accent);
+  }
+  .specs dd {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.93rem;
+  }
+  .journey {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .journey li {
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--accent);
+    border-radius: 0 0 14px 14px;
+    padding: 1.2rem 1.2rem 1.4rem;
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+  }
+  .journey .mono {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .journey p {
+    margin: 0;
+    font-size: 0.93rem;
+  }
+  @media (max-width: 1000px) {
+    .range {
+      grid-template-columns: 1fr;
+    }
+    .journey {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 520px) {
+    .unit {
+      grid-template-columns: 1fr;
+    }
+    .journey {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

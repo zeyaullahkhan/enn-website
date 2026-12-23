@@ -1,0 +1,147 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import EvSubnav from '../../components/EvSubnav.astro';
+import CTA from '../../components/CTA.astro';
+import { img } from '../../data/site';
+import { evBase, disciplines } from '../../data/ev';
+---
+
+<Base
+  theme="ev"
+  title="EV Infrastructure Services"
+  description="Six disciplines from one accountable contractor: design & engineering, electrical & EV infrastructure, civil works, shed construction, HT/LT/compact substations and liaisoning & approvals."
+>
+  <PageHero
+    eyebrow="Services"
+    title="Six disciplines, one accountable contractor"
+    lede="From layout drawings to the last electrical clearance — every service an EV charging site needs, coordinated by one team so nothing falls between the cracks."
+    crumbs={[{ label: 'EV Infrastructure', href: evBase }, { label: 'Services' }]}
+  >
+    <ul class="chips jump">
+      {disciplines.map((d) => <li><a href={`#${d.id}`}>{d.short}</a></li>)}
+    </ul>
+  </PageHero>
+  <EvSubnav />
+
+  {
+    disciplines.map((d, i) => (
+      <section class:list={['section', { 'section--alt': i % 2 === 1 }]} id={d.id}>
+        <div class="wrap row">
+          <div class="txt" data-reveal>
+            <span class="eyebrow">0{i + 1} / {d.title}</span>
+            <h2>{d.headline}</h2>
+            <p class="lede">{d.body}</p>
+            <ul class="checks">
+              {d.checks.map((c) => <li>{c}</li>)}
+            </ul>
+          </div>
+          <div class="side" data-reveal style="--d:120ms">
+            <div class="frame">
+              <Image src={img(d.image)} alt={d.title} width={800} height={520} fit="cover" densities={[1, 2]} />
+            </div>
+            <ol class="items">
+              {
+                d.items.map((it, n) => (
+                  <li>
+                    <span class="mono">{it.k ?? String(n + 1).padStart(2, '0')}</span>
+                    <span>{it.t}</span>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <CTA title="Tell us the site, and we’ll scope the discipline mix it needs." text="Request a survey and our team will come back with the scope, timeline and approvals your site requires." />
+</Base>
+
+<style>
+  .jump {
+    margin-top: 0.75rem;
+  }
+  .jump li {
+    padding: 0;
+  }
+  .jump a {
+    display: block;
+    padding: 0.4rem 0.8rem;
+  }
+  .jump li:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+  .txt {
+    display: grid;
+    gap: 1.25rem;
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+  }
+  .checks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .checks li {
+    display: flex;
+    gap: 0.7rem;
+    align-items: baseline;
+    font-weight: 500;
+  }
+  .checks li::before {
+    content: '✓';
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .side {
+    display: grid;
+    gap: 1rem;
+  }
+  .frame {
+    aspect-ratio: 16 / 10;
+  }
+  .items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .items li {
+    display: grid;
+    grid-template-columns: 2.6rem 1fr;
+    gap: 0.5rem;
+    align-items: baseline;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: rgb(255 255 255 / 0.02);
+    font-size: 0.95rem;
+    color: #c5d2d6;
+  }
+  .items .mono {
+    font-size: 0.74rem;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  @media (max-width: 900px) {
+    .row {
+      grid-template-columns: 1fr;
+    }
+    .txt {
+      position: static;
+    }
+  }
+</style>

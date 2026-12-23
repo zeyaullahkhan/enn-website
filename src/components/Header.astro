@@ -1,0 +1,298 @@
+---
+import { Image } from 'astro:assets';
+import { nav, img, company } from '../data/site';
+const path = Astro.url.pathname;
+---
+
+<header class="hdr" data-header>
+  <div class="wrap hdr__in">
+    <a class="brand" href="/" aria-label={`${company.short} home`}>
+      <Image src={img('logo/enn-mark.png')} alt="" width={40} loading="eager" densities={[1, 2]} />
+      <span class="brand__txt">
+        <strong>ENN</strong> Engineers
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Primary" data-nav>
+      <ul>
+        {
+          nav.map((item) => (
+            <li class:list={{ has: !!item.children, ev: 'ev' in item }}>
+              <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>
+                {item.label}
+                {item.children && (
+                  <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true">
+                    <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" />
+                  </svg>
+                )}
+              </a>
+              {item.children && (
+                <div class="menu">
+                  <ul class:list={{ wide: item.children.length > 6 }}>
+                    {item.children.map((c, i) => (
+                      <li>
+                        <a href={c.href}>
+                          <span class="mono">{String(i + 1).padStart(2, '0')}</span>
+                          {c.short}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+      <a class="btn nav__cta" href="/contact-us/">Get in touch <span class="arrow">→</span></a>
+    </nav>
+
+    <button class="burger" aria-label="Menu" aria-expanded="false" data-burger>
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]')!;
+  const burger = document.querySelector<HTMLButtonElement>('[data-burger]')!;
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 12);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  burger.addEventListener('click', () => {
+    const open = header.classList.toggle('open');
+    burger.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+</script>
+
+<style>
+  .hdr {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    height: var(--header-h);
+    border-bottom: 1px solid transparent;
+    transition:
+      background 0.25s ease,
+      border-color 0.25s ease;
+  }
+  .hdr.scrolled,
+  .hdr.open {
+    background: color-mix(in srgb, var(--ink-900) 85%, transparent);
+    backdrop-filter: blur(14px);
+    border-bottom-color: var(--line);
+  }
+  .hdr__in {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+  }
+  .brand img {
+    width: 36px;
+    height: auto;
+  }
+  .brand strong {
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav > ul {
+    display: flex;
+    gap: 0.25rem;
+  }
+  .nav > ul > li {
+    position: relative;
+  }
+  .nav > ul > li > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 0.65rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    font-weight: 500;
+    color: var(--muted);
+    border-radius: 8px;
+    transition: color 0.2s ease;
+  }
+  .nav > ul > li > a:hover,
+  .nav > ul > li > a[aria-current='page'],
+  .nav > ul > li:focus-within > a {
+    color: var(--text);
+  }
+  .menu {
+    position: absolute;
+    top: 100%;
+    left: -0.5rem;
+    padding-top: 0.6rem;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition:
+      opacity 0.18s ease,
+      transform 0.18s ease,
+      visibility 0.18s;
+  }
+  .has:hover .menu,
+  .has:focus-within .menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .menu > ul {
+    background: var(--ink-800);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    padding: 0.5rem;
+    min-width: 250px;
+    box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.6);
+  }
+  .menu > ul.wide {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(250px, 1fr));
+  }
+  .menu a {
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+    padding: 0.55rem 0.75rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+  .menu a:hover {
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+  }
+  .menu .mono {
+    font-size: 0.7rem;
+    color: var(--accent);
+  }
+  .nav > ul > li.ev > a::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 10px var(--green);
+  }
+  .nav > ul > li.ev .menu .mono {
+    color: var(--green);
+  }
+  .nav__cta {
+    padding: 0.6rem 1.1rem;
+    font-size: 0.88rem;
+  }
+  .burger {
+    display: none;
+    width: 44px;
+    height: 44px;
+    background: none;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    cursor: pointer;
+    position: relative;
+  }
+  .burger span {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    height: 1.5px;
+    background: var(--text);
+    transition: transform 0.25s ease;
+  }
+  .burger span:first-child {
+    top: 17px;
+  }
+  .burger span:last-child {
+    top: 25px;
+  }
+  .open .burger span:first-child {
+    transform: translateY(4px) rotate(45deg);
+  }
+  .open .burger span:last-child {
+    transform: translateY(-4px) rotate(-45deg);
+  }
+
+  @media (max-width: 1120px) {
+    .burger {
+      display: block;
+    }
+    .nav {
+      position: fixed;
+      /* explicit height: the blurred header is the containing block, so bottom:0 would collapse */
+      top: var(--header-h);
+      left: 0;
+      right: 0;
+      height: calc(100dvh - var(--header-h));
+      background: var(--ink-900);
+      flex-direction: column;
+      align-items: stretch;
+      gap: 1.5rem;
+      padding: 1.25rem var(--gutter) 2.5rem;
+      overflow-y: auto;
+      display: none;
+    }
+    .open .nav {
+      display: flex;
+    }
+    .nav > ul {
+      flex-direction: column;
+      gap: 0;
+    }
+    .nav > ul > li {
+      border-bottom: 1px solid var(--line);
+    }
+    .nav > ul > li > a {
+      padding: 1rem 0;
+      font-size: 1.1rem;
+      color: var(--text);
+      font-family: var(--font-display);
+    }
+    .nav > ul > li > a svg {
+      display: none;
+    }
+    .menu {
+      position: static;
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      padding: 0 0 0.9rem;
+    }
+    .menu > ul,
+    .menu > ul.wide {
+      display: block;
+      background: none;
+      border: 0;
+      box-shadow: none;
+      padding: 0;
+    }
+    .menu a {
+      padding: 0.45rem 0;
+      color: var(--muted);
+    }
+    .nav__cta {
+      justify-content: center;
+      padding: 0.95rem;
+    }
+  }
+</style>

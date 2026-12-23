@@ -1,0 +1,807 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import CTA from '../components/CTA.astro';
+import HeroSlides from '../components/HeroSlides.astro';
+import { img, company, processes, services, industries, clients, testimonials, gallery } from '../data/site';
+
+const stats = [
+  { n: '2011', l: 'Building process plants since' },
+  { n: '11', l: 'Process stages, crude oil to specialty fats' },
+  { n: '13,300+', l: 'EV charge points installed, slow and fast' },
+  { n: '12+', l: 'Indian states served with EV infrastructure' },
+];
+const feedstocks = ['Palm', 'Soya', 'Sunflower', 'Rice bran', 'Cottonseed', 'Mustard', 'Sesame', 'Coconut', 'Groundnut'];
+const heroSlides = [
+  { src: img('misc/yard-vessels.jpg'), pos: '60% 60%' },
+  { src: img('ev/hero-depot-night.jpg'), pos: '80% 100%' },
+  { src: gallery[10], pos: '60% 50%' },
+  { src: img('ev/field/site-03.jpg'), pos: '60% 60%' },
+  { src: gallery[8], pos: '60% 50%' },
+  { src: img('ev/substation.jpg'), pos: '50% 50%' },
+];
+const teaser = [8, 13, 23, 10, 19, 17].map((i) => gallery[i]);
+---
+
+<Base>
+  <!-- HERO -->
+  <section class="hero">
+    <HeroSlides slides={heroSlides} interval={4000} />
+    <div class="hero__shade"></div>
+    <div class="gridlines"></div>
+
+    <div class="wrap hero__in">
+      <span class="eyebrow">Process plants · EV &amp; power infrastructure · Since {company.founded}</span>
+      <h1>Engineering for industry and <em class="g">clean mobility</em>.</h1>
+      <p class="lede">
+        ENN builds customised, energy-efficient process plants for the oil and fats industry, and single-roof EV
+        charging and power infrastructure, from first survey to commissioning.
+      </p>
+      <div class="hero__act">
+        <a class="btn" href="/edible-oil-process/">Process plants <span class="arrow">→</span></a>
+        <a class="btn btn--green" href="/ev-infrastructure/">EV infrastructure <span class="arrow">→</span></a>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <dl class="stats">
+        {
+          stats.map((s) => (
+            <div>
+              <dt class="mono" data-count={/^\d{4}$/.test(s.n) ? undefined : true}>{s.n}</dt>
+              <dd>{s.l}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- DIVISIONS -->
+  <section class="section divs">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Two divisions, one engineering team</span>
+        <h2>What ENN builds.</h2>
+      </div>
+      <div class="divs__grid">
+        <a class="div div--oil" href="/edible-oil-process/" data-reveal>
+          <Image src={gallery[10]} alt="" width={900} height={560} fit="cover" densities={[1, 2]} />
+          <div class="div__txt">
+            <span class="mono">Division 01</span>
+            <h3>Oil &amp; fats process plants</h3>
+            <p>Refining, fractionation, hydrogenation, bakery shortening and margarine lines, designed and fabricated in-house under ENN PT3 technology.</p>
+            <span class="link">Explore the process →</span>
+          </div>
+        </a>
+        <a class="div div--ev" href="/ev-infrastructure/" data-reveal style="--d:120ms">
+          <Image src={img('ev/hero-depot-night.jpg')} alt="" width={900} height={560} fit="cover" densities={[1, 2]} />
+          <div class="div__txt">
+            <span class="mono">Division 02 · Green energy</span>
+            <h3>EV charging &amp; power infrastructure</h3>
+            <p>Design, electrical, civil works, sheds, HT/LT substations and approvals for EV charging sites and bus depots, all under one roof.</p>
+            <span class="link">Explore EV infrastructure →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section">
+    <div class="wrap split">
+      <div class="about__txt" data-reveal>
+        <span class="eyebrow">About ENN</span>
+        <h2>A cutting edge in oil &amp; fats processing.</h2>
+        <p class="lede">
+          Since {company.founded}, ENN has taken on the most demanding areas of the process industry by manufacturing and
+          supplying customised, innovative and highly energy-efficient plant and equipment.
+        </p>
+        <p class="muted">
+          We undertake turnkey projects for oil extraction, pre-treatment, refining and modification of oils and fats,
+          and value-added specialty products such as bakery shortening, margarine, esterification, inter-esterification
+          and hydrogenation.
+        </p>
+        <ul class="chips" aria-label="Oils we process">
+          {feedstocks.map((f) => <li>{f}</li>)}
+        </ul>
+        <a class="link" href="/about/">More about the company →</a>
+      </div>
+
+      <figure class="lead" data-reveal style="--d:120ms">
+        <div class="frame lead__photo">
+          <Image src={img('misc/managing-director.png')} alt="Mr. Asif Hussain, Managing Director" width={520} densities={[1, 2]} />
+        </div>
+        <figcaption>
+          <strong>Mr. Asif Hussain</strong>
+          <span class="mono">Founder &amp; Managing Director</span>
+          <p class="muted">Leading ENN with 23 years of experience in the oil and fats domain.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- PROCESS EXPLORER -->
+  <section class="section section--alt" id="process">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Process engineering</span>
+        <h2>The edible oil process, stage by stage.</h2>
+        <p class="lede">Every section of the line is designed and built in-house under ENN PT3 technology. Select a stage to see how it works.</p>
+      </div>
+
+      <div class="px" data-px data-reveal>
+        <div class="px__tabs" role="tablist" aria-label="Process stages" aria-orientation="vertical">
+          {
+            processes.map((p, i) => (
+              <button
+                role="tab"
+                id={`tab-${p.slug}`}
+                aria-controls={`panel-${p.slug}`}
+                aria-selected={i === 0 ? 'true' : 'false'}
+                tabindex={i === 0 ? 0 : -1}
+              >
+                <span class="mono">{String(i + 1).padStart(2, '0')}</span>
+                {p.short}
+              </button>
+            ))
+          }
+        </div>
+
+        <div class="px__panels">
+          {
+            processes.map((p, i) => (
+              <article role="tabpanel" id={`panel-${p.slug}`} aria-labelledby={`tab-${p.slug}`} hidden={i !== 0}>
+                <header>
+                  <span class="mono px__step">Stage {String(i + 1).padStart(2, '0')} / {processes.length}</span>
+                  <h3>{p.title}</h3>
+                  <p class="muted">{p.body[0]}</p>
+                  <a class="link" href={`/${p.slug}/`}>Stage details →</a>
+                </header>
+                {p.image ? (
+                  <figure class="sheet">
+                    <Image src={img(p.image)} alt={`${p.title} process flow diagram`} width={900} densities={[1, 2]} />
+                  </figure>
+                ) : (
+                  <div class="px__empty mono">
+                    <span>ENN PT3</span>
+                    Flow diagram on request
+                  </div>
+                )}
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">What we do</span>
+        <h2>From the first drawing to daily operation.</h2>
+        <p class="lede">One team for design, project delivery, fabrication, operation and maintenance.</p>
+      </div>
+      <div class="grid grid--3">
+        {
+          services.map((s, i) => (
+            <a class="card svc" href={`/${s.slug}/`} data-reveal style={`--d:${i * 70}ms`}>
+              <span class="idx">S/{String(i + 1).padStart(2, '0')}</span>
+              <h3>{s.title}</h3>
+              <p>{s.summary}</p>
+              <span class="link">Learn more →</span>
+            </a>
+          ))
+        }
+        <a class="card svc svc--cta" href="/contact-us/" data-reveal style="--d:350ms">
+          <span class="idx">Enquiry</span>
+          <h3>Have a specific requirement?</h3>
+          <p>Tell us your capacity, feedstock and target product. We will propose the route.</p>
+          <span class="link">Send your query →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FABRICATION -->
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="fab__head">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">In-house fabrication</span>
+          <h2>Built on our own shop floor.</h2>
+          <p class="lede">Reactors, autoclaves, heat exchangers, columns and vessels are fabricated and checked by our own team before they reach your site.</p>
+        </div>
+        <a class="btn btn--ghost" href="/gallery/">View the gallery <span class="arrow">→</span></a>
+      </div>
+      <div class="fab" data-reveal>
+        {teaser.map((g) => (
+          <a class="frame" href="/gallery/">
+            <Image src={g} alt="Equipment fabrication at the ENN workshop" width={640} height={640} fit="cover" densities={[1, 2]} />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- INDUSTRIES -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Industries</span>
+        <h2>Engineering beyond edible oil.</h2>
+        <p class="lede">The same design and project discipline, applied across core industrial sectors.</p>
+      </div>
+      <div class="ind">
+        {
+          industries.map((x, i) => (
+            <a class="ind__card" href={`/${x.slug}/`} data-reveal style={`--d:${i * 60}ms`}>
+              <Image src={img(x.image!)} alt="" width={800} height={600} fit="cover" densities={[1, 2]} />
+              <span class="ind__lbl">
+                <span class="mono">0{i + 1}</span>
+                <strong>{x.title}</strong>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENTS -->
+  <section class="section section--paper">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Clients &amp; partners</span>
+        <h2>Trusted by leading names in edible oil and food processing.</h2>
+        <p class="lede">Long-term relationships built on successful project handovers and consistent operational support.</p>
+      </div>
+
+      <ul class="logos" data-reveal>
+        {
+          clients.map((c) => (
+            <li>
+              <Image src={img(c.logo)} alt={c.name} width={220} height={220} densities={[1, 2]} />
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="quotes">
+        {
+          testimonials.slice(0, 3).map((t, i) => (
+            <figure class="quote" data-reveal style={`--d:${i * 80}ms`}>
+              <blockquote>“{t.quote}”</blockquote>
+              <figcaption>
+                <strong>{t.who}</strong>
+                <span class="mono">{t.tag}</span>
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-px]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const select = (tab: HTMLButtonElement, focus = false) => {
+      for (const t of tabs) {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on;
+      }
+      if (focus) tab.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        select(tabs[(i + d + tabs.length) % tabs.length], true);
+      });
+    });
+  });
+</script>
+
+<style>
+  /* hero */
+  .hero {
+    position: relative;
+    min-height: min(100svh, 900px);
+    padding-top: calc(var(--header-h) + clamp(3rem, 9vh, 6rem));
+    display: grid;
+    align-content: space-between;
+    gap: clamp(3rem, 7vh, 5rem);
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero :global(.slide) {
+    filter: saturate(0.8) contrast(1.05);
+  }
+  .hero__shade {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgb(10 18 32 / 0.96) 0%, rgb(10 18 32 / 0.8) 40%, rgb(10 18 32 / 0.15) 100%),
+      linear-gradient(0deg, var(--ink-900) 2%, transparent 38%),
+      linear-gradient(180deg, rgb(10 18 32 / 0.6) 0%, transparent 22%);
+  }
+  .hero__in {
+    position: relative;
+    display: grid;
+    gap: 1.6rem;
+    justify-items: start;
+  }
+  .hero h1 {
+    max-width: 16ch;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .hero h1 em.g {
+    color: var(--green);
+  }
+  .btn--green {
+    --bg: var(--green);
+  }
+  .btn--green:hover {
+    background: color-mix(in srgb, var(--green), white 22%);
+  }
+
+  /* divisions */
+  .divs__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    gap: 1.1rem;
+  }
+  .div {
+    --c: var(--amber);
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    min-height: 420px;
+    display: grid;
+    align-items: end;
+    isolation: isolate;
+    transition: border-color 0.25s ease;
+  }
+  .div--ev {
+    --c: var(--green);
+  }
+  .div:hover {
+    border-color: var(--c);
+  }
+  .div img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    filter: saturate(0.7);
+    transition: transform 0.7s ease;
+  }
+  .div:hover img {
+    transform: scale(1.04);
+  }
+  .div::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(0deg, rgb(6 11 20 / 0.96) 20%, rgb(6 11 20 / 0.35) 75%),
+      radial-gradient(500px 260px at 0% 100%, color-mix(in srgb, var(--c) 28%, transparent), transparent 70%);
+  }
+  .div__txt {
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    display: grid;
+    gap: 0.7rem;
+    justify-items: start;
+  }
+  .div__txt .mono {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--c);
+  }
+  .div__txt h3 {
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+  }
+  .div__txt p {
+    color: #c3cee0;
+    max-width: 46ch;
+  }
+  .div__txt .link {
+    color: var(--c);
+    margin-top: 0.3rem;
+  }
+  .hero .lede {
+    color: #c3cee0;
+    max-width: 54ch;
+  }
+  .hero__act {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+  .stats {
+    position: relative;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--line-strong);
+  }
+  .stats div {
+    padding: 1.5rem 1.5rem 2rem 0;
+    display: grid;
+    gap: 0.35rem;
+  }
+  .stats div + div {
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--line);
+  }
+  .stats dt {
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+  .stats dd {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+    max-width: 24ch;
+  }
+  @media (max-width: 760px) {
+    .stats {
+      grid-template-columns: 1fr 1fr;
+    }
+    .stats div:nth-child(3) {
+      padding-left: 0;
+      border-left: 0;
+    }
+    .stats div:nth-child(n + 3) {
+      border-top: 1px solid var(--line);
+    }
+  }
+
+  /* about */
+  .about__txt {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+  .lead {
+    margin: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 220px) 1fr;
+    gap: 1.5rem;
+    align-items: end;
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--ink-800);
+  }
+  .lead__photo {
+    aspect-ratio: 1;
+  }
+  .lead figcaption {
+    display: grid;
+    gap: 0.4rem;
+    padding-bottom: 0.5rem;
+  }
+  .lead strong {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+  }
+  .lead .mono {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .lead p {
+    font-size: 0.92rem;
+    margin-top: 0.4rem;
+  }
+  @media (max-width: 520px) {
+    .lead {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* process explorer */
+  .px {
+    display: grid;
+    grid-template-columns: minmax(260px, 340px) 1fr;
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+    align-items: start;
+  }
+  .px__tabs {
+    display: grid;
+    position: relative;
+    border-left: 1px solid var(--line-strong);
+  }
+  .px__tabs button {
+    all: unset;
+    box-sizing: border-box;
+    cursor: pointer;
+    display: flex;
+    gap: 0.9rem;
+    align-items: baseline;
+    padding: 0.72rem 1rem;
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin-left: -1px;
+    border-left: 2px solid transparent;
+    transition:
+      color 0.2s ease,
+      background 0.2s ease;
+  }
+  .px__tabs button .mono {
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+  .px__tabs button:hover {
+    color: var(--text);
+  }
+  .px__tabs button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+  .px__tabs button[aria-selected='true'] {
+    color: var(--text);
+    border-left-color: var(--accent);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--accent) calc(0.12 * 100%), transparent), transparent);
+  }
+  .px__tabs button[aria-selected='true'] .mono {
+    color: var(--accent);
+  }
+  .px__panels article {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .px__panels article:not([hidden]) {
+    animation: fade 0.35s ease;
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  .px__panels header {
+    display: grid;
+    gap: 0.7rem;
+    justify-items: start;
+  }
+  .px__panels h3 {
+    font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  }
+  .px__panels header p {
+    max-width: 70ch;
+  }
+  .px__step {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .px .sheet {
+    margin: 0;
+  }
+  .px .sheet img {
+    max-height: 460px;
+    width: auto;
+    max-width: 100%;
+  }
+  .px__empty {
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius);
+    min-height: 220px;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .px__empty span {
+    font-size: 2rem;
+    color: var(--line-strong);
+    letter-spacing: 0.04em;
+  }
+  @media (max-width: 860px) {
+    .px {
+      grid-template-columns: 1fr;
+    }
+    .px__tabs {
+      display: flex;
+      overflow-x: auto;
+      border-left: 0;
+      border-bottom: 1px solid var(--line-strong);
+      scrollbar-width: none;
+    }
+    .px__tabs button {
+      white-space: nowrap;
+      margin: 0 0 -1px;
+      border-left: 0;
+      border-bottom: 2px solid transparent;
+    }
+    .px__tabs button[aria-selected='true'] {
+      border-bottom-color: var(--accent);
+      background: linear-gradient(0deg, color-mix(in srgb, var(--accent) calc(0.12 * 100%), transparent), transparent);
+    }
+  }
+
+  /* services */
+  .svc {
+    min-height: 220px;
+    grid-template-rows: auto auto 1fr auto;
+  }
+  .svc--cta {
+    border-style: dashed;
+    border-color: var(--line-strong);
+  }
+
+  /* fabrication */
+  .fab__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1.5rem;
+    margin-bottom: clamp(2.25rem, 5vw, 3.5rem);
+  }
+  .fab__head .section-head {
+    margin: 0;
+  }
+  .fab {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.75rem;
+  }
+  .fab .frame {
+    aspect-ratio: 1;
+  }
+  .fab img {
+    transition: transform 0.5s ease;
+  }
+  .fab .frame:hover img {
+    transform: scale(1.06);
+  }
+  @media (max-width: 900px) {
+    .fab {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* industries */
+  .ind {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+  }
+  .ind__card {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    isolation: isolate;
+  }
+  .ind__card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.6);
+    transition:
+      transform 0.6s ease,
+      filter 0.4s ease;
+  }
+  .ind__card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgb(6 11 20 / 0.95) 5%, rgb(6 11 20 / 0.2) 60%);
+  }
+  .ind__card:hover img {
+    transform: scale(1.06);
+    filter: none;
+  }
+  .ind__lbl {
+    position: absolute;
+    left: 1.1rem;
+    bottom: 1.1rem;
+    z-index: 1;
+    display: grid;
+    gap: 0.2rem;
+  }
+  .ind__lbl .mono {
+    font-size: 0.72rem;
+    color: var(--accent);
+  }
+  .ind__lbl strong {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+  @media (max-width: 900px) {
+    .ind {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .ind__card {
+      aspect-ratio: 4 / 3;
+    }
+    .ind__card:last-child {
+      grid-column: 1 / -1;
+      aspect-ratio: 8 / 3;
+    }
+  }
+
+  /* clients */
+  .logos {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 clamp(2.5rem, 5vw, 4rem);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 0.75rem;
+  }
+  .logos li {
+    background: #fff;
+    border: 1px solid rgb(15 26 44 / 0.1);
+    border-radius: var(--radius);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    padding: 0.5rem;
+  }
+  .quotes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+    gap: 1rem;
+  }
+  .quote {
+    margin: 0;
+    background: #fff;
+    border: 1px solid rgb(15 26 44 / 0.1);
+    border-radius: var(--radius);
+    padding: 1.6rem;
+    display: grid;
+    gap: 1.25rem;
+    align-content: space-between;
+  }
+  .quote blockquote {
+    margin: 0;
+    font-size: 0.98rem;
+    color: #2a384d;
+  }
+  .quote figcaption {
+    display: grid;
+    gap: 0.15rem;
+    border-top: 1px solid rgb(15 26 44 / 0.1);
+    padding-top: 1rem;
+  }
+  .quote .mono {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--blue-deep);
+  }
+</style>
