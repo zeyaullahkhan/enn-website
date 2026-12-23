@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import CTA from '../components/CTA.astro';
 import HeroSlides from '../components/HeroSlides.astro';
+import VideoGrid from '../components/VideoGrid.astro';
 import { img, company, processes, services, industries, clients, testimonials, gallery } from '../data/site';
 
 const stats = [
@@ -226,8 +227,21 @@ const teaser = [8, 13, 23, 10, 19, 17].map((i) => gallery[i]);
     </div>
   </section>
 
-  <!-- INDUSTRIES -->
+  <!-- VIDEOS -->
   <section class="section">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">On video</span>
+        <h2>See our work running.</h2>
+        <p class="lede">Packaging lines and fabrication, filmed on site.</p>
+      </div>
+      <VideoGrid tag="home" />
+      <p class="more-vid" data-reveal><a class="link" href="/gallery/#videos">All videos →</a></p>
+    </div>
+  </section>
+
+  <!-- INDUSTRIES -->
+  <section class="section section--alt">
     <div class="wrap">
       <div class="section-head" data-reveal>
         <span class="eyebrow">Industries</span>
@@ -689,6 +703,10 @@ const teaser = [8, 13, 23, 10, 19, 17].map((i) => gallery[i]);
     .fab {
       grid-template-columns: repeat(3, 1fr);
     }
+  }
+
+  .more-vid {
+    margin: 1.5rem 0 0;
   }
 
   /* industries */

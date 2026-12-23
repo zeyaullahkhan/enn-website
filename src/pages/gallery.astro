@@ -3,6 +3,7 @@ import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CTA from '../components/CTA.astro';
+import VideoGrid from '../components/VideoGrid.astro';
 import { gallery } from '../data/site';
 
 const items = await Promise.all(
@@ -30,6 +31,17 @@ const items = await Promise.all(
           </a>
         ))
       }
+    </div>
+  </section>
+
+  <section class="section section--alt" id="videos">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Videos</span>
+        <h2>Plants and machines, running.</h2>
+        <p class="lede">Packaging lines, fabrication and plants in operation, filmed on site.</p>
+      </div>
+      <VideoGrid />
     </div>
   </section>
 

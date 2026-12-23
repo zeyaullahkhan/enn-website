@@ -1,0 +1,151 @@
+---
+/* Grid of site videos. Nothing downloads until the visitor presses play. */
+import { videos, type Video } from '../data/site';
+
+interface Props {
+  /** Show only videos tagged with this page slug; omit to show all. */
+  tag?: string;
+  items?: Video[];
+}
+const { tag, items } = Astro.props;
+const list = items ?? (tag ? videos.filter((v) => v.on.includes(tag)) : videos);
+---
+
+<div class="vg">
+  {
+    list.map((v, i) => (
+      <figure class:list={['vid', { 'vid--tall': v.tall }]} data-reveal style={`--d:${(i % 3) * 70}ms`}>
+        <div class="vid__box">
+          <video
+            src={`/videos/${v.file}.mp4`}
+            poster={`/videos/${v.file}.jpg`}
+            preload="none"
+            playsinline
+            muted
+            controls
+            aria-label={v.title}
+          />
+          <button class="vid__play" type="button" aria-label={`Play video: ${v.title}`}>
+            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+          </button>
+          <span class="vid__len mono">{v.length}</span>
+        </div>
+        <figcaption>
+          <span class="mono vid__kind">{v.kind}</span>
+          <strong>{v.title}</strong>
+          <span class="muted">{v.text}</span>
+        </figcaption>
+      </figure>
+    ))
+  }
+</div>
+
+<script>
+  const all = [...document.querySelectorAll<HTMLVideoElement>('.vid video')];
+  all.forEach((video) => {
+    const box = video.parentElement!;
+    const btn = box.querySelector<HTMLButtonElement>('.vid__play');
+    video.controls = false;
+    btn?.addEventListener('click', () => {
+      video.controls = true;
+      video.play();
+    });
+    video.addEventListener('play', () => {
+      box.classList.add('is-playing');
+      /* one video at a time */
+      all.forEach((o) => o !== video && o.pause());
+    });
+  });
+</script>
+
+<style>
+  .vg {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: 1rem;
+    align-items: start;
+  }
+  .vid {
+    margin: 0;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--ink-900);
+  }
+  .vid__box {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #000;
+  }
+  .vid--tall .vid__box {
+    aspect-ratio: 4 / 5;
+  }
+  .vid video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .is-playing video {
+    object-fit: contain;
+  }
+  .vid__play {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--accent);
+    color: var(--ink-950);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    box-shadow: 0 0 0 10px rgb(255 255 255 / 0.12);
+    transition: transform 0.2s ease;
+  }
+  .vid__play:hover {
+    transform: scale(1.08);
+  }
+  .vid__len {
+    position: absolute;
+    right: 0.7rem;
+    bottom: 0.7rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    background: rgb(0 0 0 / 0.65);
+    color: #fff;
+    font-size: 0.72rem;
+  }
+  .is-playing .vid__play,
+  .is-playing .vid__len {
+    display: none;
+  }
+  .vid figcaption {
+    padding: 1rem 1.1rem 1.2rem;
+    display: grid;
+    gap: 0.3rem;
+  }
+  .vid__kind {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .vid strong {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+  }
+  .vid .muted {
+    font-size: 0.9rem;
+  }
+  /* on light sections */
+  :global(.section--paper) .vid {
+    background: #fff;
+    border-color: rgb(15 26 44 / 0.12);
+  }
+  :global(.section--paper) .vid .muted {
+    color: var(--paper-muted);
+  }
+</style>

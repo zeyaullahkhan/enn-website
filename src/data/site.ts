@@ -320,6 +320,29 @@ export const industries: Entry[] = [
   },
 ];
 
+/* ---------- videos (files in public/videos, .mp4 + .jpg poster) ---------- */
+export interface Video {
+  file: string;
+  title: string;
+  text: string;
+  kind: string;
+  length: string;
+  tall?: boolean; // filmed in portrait
+  on: string[]; // page slugs that show this video
+}
+
+export const videos: Video[] = [
+  { file: 'tin-conveyor-line', kind: 'Auto packaging', title: 'Tin conveyor line', text: 'Filled tins moving along a powered roller conveyor with a 90° transfer.', length: '0:46', on: ['auto-packaging', 'home'] },
+  { file: 'carton-erector', kind: 'Auto packaging', title: 'Automatic carton erector', text: 'Flat cartons picked, opened and bottom-sealed, with touch-panel control.', length: '1:01', on: ['auto-packaging'] },
+  { file: 'carton-forming', kind: 'Auto packaging', title: 'Carton forming, close up', text: 'The erector head squaring and folding each carton.', length: '1:22', on: ['auto-packaging'] },
+  { file: 'carton-sealing-line', kind: 'Auto packaging', title: 'Carton sealing line', text: 'Packed cartons taped and discharged at a food-plant packing station.', length: '0:37', on: ['auto-packaging', 'home'] },
+  { file: 'vessel-fabrication', kind: 'Fabrication', title: 'Process vessel in fabrication', text: 'A stainless steel vessel on rotators in the ENN workshop.', length: '1:35', on: ['epc-pmc-edc', 'home'] },
+  { file: 'bakery-shortening-plant', kind: 'Plant in operation', title: 'Bakery shortening plant', text: 'Product filling, the control panel and the chilling unit of an ENN-built plant.', length: '1:35', tall: true, on: ['bakery-shortening', 'plant-operation'] },
+  { file: 'filter-press', kind: 'Plant in operation', title: 'Membrane filter press', text: 'Filter plates opening for cake discharge.', length: '0:25', tall: true, on: ['fractionation'] },
+  { file: 'expeller-plant', kind: 'Plant in operation', title: 'Oil expeller section', text: 'Walk through an expeller section supplied by ENN in 2022.', length: '2:24', tall: true, on: ['plant-operation'] },
+  { file: 'refinery-walkthrough', kind: 'Plant walkthrough', title: 'Refinery walkthrough', text: 'Process floor, centrifugal separator and the plant from outside.', length: '2:51', tall: true, on: ['plant-operation'] },
+];
+
 export const entries: Entry[] = [...processes, ...services, ...industries];
 
 export const kindMeta: Record<Kind, { label: string; hub: string; hubTitle: string }> = {
