@@ -197,6 +197,21 @@ const heroSlides = [
         <h2>Engineering partner to India’s largest fleet operators.</h2>
         <p class="lede">Charging units delivered for each client, across fleet operators, charge-point networks and industrial groups.</p>
       </div>
+      <figure class="fleet" data-reveal>
+        <Image
+          src={img('ev/photos/blusmart-hub.jpg')}
+          alt="Rows of BluSmart electric cars parked under a charging canopy at dusk"
+          width={1080}
+          height={560}
+          fit="cover"
+          position="bottom"
+        />
+        <figcaption>
+          <span class="mono">Fleet charging hub</span>
+          <strong>BluSmart</strong>
+          <span>Our largest EV client by units delivered.</span>
+        </figcaption>
+      </figure>
       <EvClients />
     </div>
   </section>
@@ -412,6 +427,49 @@ const heroSlides = [
     border: 1px solid var(--line);
     scroll-snap-align: center;
     flex: none;
+  }
+
+  .fleet {
+    position: relative;
+    margin: 0 0 1.25rem;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .fleet img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1080 / 560;
+    object-fit: cover;
+  }
+  .fleet figcaption {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 6rem 1.5rem 1.3rem;
+    display: grid;
+    gap: 0.2rem;
+    color: #fff;
+    background: linear-gradient(to top, rgb(3 12 14 / 0.92) 35%, transparent);
+  }
+  .fleet figcaption .mono {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .fleet figcaption strong {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+  }
+  .fleet figcaption span:last-child {
+    color: rgb(255 255 255 / 0.8);
+    font-size: 0.95rem;
+  }
+  @media (max-width: 640px) {
+    .fleet img {
+      aspect-ratio: 4 / 3;
+    }
   }
 
   .shield {
