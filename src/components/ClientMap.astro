@@ -3,6 +3,8 @@
  * Where ENN has delivered plants, on a real interactive map (Leaflet + Esri World Street Map tiles, English labels).
  * Pins sit on the centre of each state or country, not on individual plant sites.
  */
+import mark from '../assets/logo/enn-mark.png';
+
 const places = [
   { name: 'Haryana', at: [29.06, 76.09], group: 'in' },
   { name: 'Rajasthan', at: [26.6, 74.2], group: 'in' },
@@ -13,6 +15,7 @@ const places = [
   { name: 'Telangana', at: [17.8, 79.1], group: 'in' },
   { name: 'Odisha', at: [20.5, 84.6], group: 'in' },
   { name: 'West Bengal', at: [23.0, 87.9], group: 'in' },
+  { name: 'Bihar', at: [25.8, 85.7], group: 'in' },
   { name: 'Nepal', at: [28.2, 84.0], group: 'intl' },
   { name: 'Sri Lanka', at: [7.6, 80.7], group: 'intl' },
   { name: 'Malaysia', at: [4.0, 102.0], group: 'intl' },
@@ -26,7 +29,7 @@ const abroad = places.filter((p) => p.group === 'intl');
 
 <div class="cmap" data-reveal>
   <div class="cmap__fig">
-    <div class="cmap__map" data-places={JSON.stringify(places)} aria-label="Interactive map of the states and countries where ENN has delivered projects"></div>
+    <div class="cmap__map" data-places={JSON.stringify(places)} data-mark={mark.src} aria-label="Interactive map of the states and countries where ENN has delivered projects"></div>
     <button class="cmap__reset" type="button">Show all</button>
   </div>
 
@@ -49,6 +52,8 @@ const abroad = places.filter((p) => p.group === 'intl');
       <h3>International</h3>
       <ul>{abroad.map((s) => <li><button type="button" data-go={s.name}>{s.name}</button></li>)}</ul>
     </div>
+    <!-- the map providers' licence asks for this credit; it sits here instead of on the map -->
+    <p class="cmap__credit">Map: Esri, HERE, Garmin, &copy; OpenStreetMap contributors</p>
   </div>
 </div>
 
@@ -56,40 +61,76 @@ const abroad = places.filter((p) => p.group === 'intl');
   import L from 'leaflet';
   import 'leaflet/dist/leaflet.css';
 
+  type Place = { name: string; at: [number, number]; group: string };
+
   document.querySelectorAll<HTMLElement>('.cmap').forEach((root) => {
     const el = root.querySelector<HTMLElement>('.cmap__map')!;
-    const places: { name: string; at: [number, number]; group: string }[] = JSON.parse(el.dataset.places!);
+    const places: Place[] = JSON.parse(el.dataset.places!);
+    const states = places.filter((p) => p.group === 'in');
 
-    const map = L.map(el, { scrollWheelZoom: false, worldCopyJump: true, minZoom: 2, zoomSnap: 0.25 });
+    const map = L.map(el, { attributionControl: false, scrollWheelZoom: false, worldCopyJump: true, minZoom: 2, zoomSnap: 0.25 });
     // Esri's street map: every place name is in English
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
       maxZoom: 10,
-      attribution: 'Map: Esri, HERE, Garmin, FAO, NOAA, USGS, &copy; OpenStreetMap contributors',
     }).addTo(map);
 
-    const icon = L.divIcon({ className: 'cmap-pin', html: '<i></i>', iconSize: [26, 34], iconAnchor: [13, 33], tooltipAnchor: [0, -30] });
+    // Two looks for a place. A flag: the ENN mark and the place name on a pole, with a glowing dot at its foot
+    // (the "live location" effect from the Edubeam LMS district map). A dot: the glowing dot alone.
+    const live = (n: number) => `<span class="cmap-live" style="--d:${(n % 5) * 0.45}s"><b></b><em></em></span>`;
+    // names sit to the right of the pin, except where that would cover a neighbour
+    const LEFT = new Set(['India', 'Ghana', 'Gujarat', 'Rajasthan', 'Maharashtra', 'Haryana']);
+    const flag = (label: string, n: number, name = label) =>
+      L.divIcon({
+        className: 'cmap-pin',
+        html: `${live(n)}<span class="cmap-flag${LEFT.has(name) ? ' cmap-flag--l' : ''}"><u><img src="${el.dataset.mark}" alt="" /></u><i>${label}</i></span>`,
+        iconSize: [0, 0],
+      });
+    const dot = (n: number) => L.divIcon({ className: 'cmap-pin cmap-pin--dot', html: live(n), iconSize: [0, 0] });
+
+    // From far away the nine states would pile up, so India gets one flag and the states show as dots;
+    // zoomed in, each state gets its own flag and the India flag steps aside.
+    const NEAR = 4.75;
     const markers = new Map<string, L.Marker>();
-    for (const p of places) {
-      const m = L.marker(p.at, { icon, title: p.name, alt: p.name }).addTo(map);
-      m.bindTooltip(p.name, { direction: 'top', className: 'cmap-tip', permanent: p.group === 'intl' });
+    places.forEach((p, n) => {
+      const m = L.marker(p.at, { icon: flag(p.name, n), title: p.name, alt: p.name, riseOnHover: true }).addTo(map);
       markers.set(p.name, m);
-    }
+    });
+    const india = L.marker([24.6, 79.4], {
+      icon: flag(`India <small>· ${states.length} states</small>`, 0, 'India'),
+      title: 'India',
+      alt: 'India',
+      zIndexOffset: 500,
+    });
+    india.on('click', () => map.flyToBounds(L.latLngBounds(states.map((p) => p.at)), { padding: [60, 60], duration: 0.9 }));
+
+    let near: boolean | undefined;
+    const restyle = () => {
+      const now = map.getZoom() >= NEAR;
+      if (now === near) return;
+      near = now;
+      states.forEach((p) => {
+        const m = markers.get(p.name)!;
+        m.setIcon(now ? flag(p.name, places.indexOf(p)) : dot(places.indexOf(p)));
+        m.unbindTooltip();
+        if (!now) m.bindTooltip(p.name, { direction: 'top', className: 'cmap-tip', offset: [0, -10] });
+      });
+      if (now) india.remove();
+      else india.addTo(map);
+    };
+    map.on('zoomend', restyle);
 
     const all = L.latLngBounds(places.map((p) => p.at));
-    const showAll = (animate = true) => map.fitBounds(all, { padding: [36, 36], animate });
+    const showAll = (animate = true) => map.fitBounds(all, { paddingTopLeft: [110, 60], paddingBottomRight: [110, 30], animate });
     showAll(false);
+    restyle();
     // the panel can change size after fonts load or on rotate
     new ResizeObserver(() => map.invalidateSize()).observe(el);
 
-    root.querySelector('.cmap__reset')!.addEventListener('click', () => {
-      places.forEach((p) => p.group === 'in' && markers.get(p.name)!.closeTooltip());
-      showAll();
-    });
+    root.querySelector('.cmap__reset')!.addEventListener('click', () => showAll());
     root.querySelectorAll<HTMLButtonElement>('[data-go]').forEach((b) =>
       b.addEventListener('click', () => {
         const p = places.find((x) => x.name === b.dataset.go)!;
         map.flyTo(p.at, p.group === 'in' ? 6 : 5.5, { duration: 0.9 });
-        markers.get(p.name)!.openTooltip();
       }),
     );
   });
@@ -135,26 +176,135 @@ const abroad = places.filter((p) => p.group === 'intl');
   }
 
   /* pins and labels are created by the map script, so they need global rules */
-  :global(.cmap-pin i) {
-    display: block;
-    width: 26px;
-    height: 26px;
+  :global(.cmap-pin) {
+    overflow: visible;
+  }
+  /* a teardrop map pin with the ENN mark inside, and the place name as plain text beside it */
+  :global(.cmap-flag) {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+  :global(.cmap-flag u) {
+    position: absolute;
+    left: 0;
+    bottom: 3px;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    background: #0b1d33;
+    border: 2px solid #fff;
     border-radius: 50% 50% 50% 0;
     transform: rotate(-45deg);
-    background: #056fbd;
-    border: 2px solid #fff;
-    box-shadow: 0 2px 6px rgb(0 0 0 / 0.45);
-    position: relative;
+    box-shadow: -2px 3px 6px rgb(0 0 0 / 0.35);
+    text-decoration: none;
+    transform-origin: 0 100%;
   }
-  :global(.cmap-pin i::after) {
+  :global(.cmap-flag u::before) {
     content: '';
     position: absolute;
-    inset: 6px;
+    inset: 3px;
     border-radius: 50%;
-    background: #f5a623;
+    background: #fff;
   }
-  :global(.cmap-pin:hover i) {
-    background: #0b1d33;
+  :global(.cmap-flag img) {
+    position: relative;
+    width: 17px;
+    height: 17px;
+    object-fit: contain;
+    transform: rotate(45deg);
+  }
+  :global(.cmap-flag i) {
+    position: absolute;
+    left: 25px;
+    bottom: 20px;
+    white-space: nowrap;
+    font: 800 0.82rem/1 var(--font-body);
+    color: #0b1d33;
+    /* a white halo keeps the name readable over the map without a box */
+    text-shadow:
+      0 0 2px #fff,
+      0 0 2px #fff,
+      0 0 4px #fff,
+      0 0 6px #fff,
+      1px 1px 0 #fff,
+      -1px -1px 0 #fff,
+      1px -1px 0 #fff,
+      -1px 1px 0 #fff;
+  }
+  :global(.cmap-flag--l i) {
+    left: auto;
+    right: 25px;
+  }
+  :global(.cmap-flag small) {
+    font-size: inherit;
+    font-weight: 700;
+    color: #056fbd;
+  }
+  :global(.cmap-pin:hover .cmap-flag u) {
+    background: #056fbd;
+  }
+  /* live-location dot: a small glowing orb with one soft ring */
+  :global(.cmap-live) {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+  }
+  :global(.cmap-live em),
+  :global(.cmap-live b) {
+    position: absolute;
+    left: -6px;
+    top: -6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+  :global(.cmap-live em) {
+    background: radial-gradient(circle at 38% 32%, #fff 0%, #ffd27a 30%, #f5a623 100%);
+    border: 1.5px solid #fff;
+    animation: cmap-glow 2.2s ease-in-out infinite;
+    animation-delay: var(--d);
+  }
+  :global(.cmap-live b) {
+    border: 2px solid #f5a623;
+    animation: cmap-radar 2.2s ease-out infinite;
+    animation-delay: var(--d);
+    pointer-events: none;
+  }
+  /* a dot on its own gets a bigger area to hover */
+  :global(.cmap-pin--dot .cmap-live em) {
+    outline: 6px solid transparent;
+    cursor: pointer;
+  }
+  @keyframes cmap-radar {
+    0% {
+      transform: scale(1);
+      opacity: 0.75;
+    }
+    100% {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+  }
+  @keyframes cmap-glow {
+    0%,
+    100% {
+      box-shadow: 0 0 3px 1px rgb(245 166 35 / 0.8);
+    }
+    50% {
+      box-shadow: 0 0 8px 3px rgb(245 166 35 / 0.9);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.cmap-live b) {
+      display: none;
+    }
+    :global(.cmap-live em) {
+      animation: none;
+    }
   }
   :global(.leaflet-tooltip.cmap-tip) {
     font: 700 0.8rem var(--font-body);
@@ -195,6 +345,12 @@ const abroad = places.filter((p) => p.group === 'intl');
     margin: 0.3rem 0 0;
     font-size: 0.9rem;
     color: #d3dce8;
+  }
+  .cmap__credit {
+    margin: 0;
+    font-size: 0.68rem;
+    color: #8394ab;
+    grid-column: 1 / -1;
   }
   h3 {
     font-family: var(--font-body);

@@ -100,9 +100,20 @@ const scope = [
         <p class="lede">Long-term relationships built through successful project handovers and consistent operational support.</p>
       </div>
       <ClientMap />
-      <ul class="logos" data-reveal>
-        {clients.map((c) => <li><Image src={img(c.logo)} alt={c.name} width={220} height={220} densities={[1, 2]} /></li>)}
-      </ul>
+      <!-- One continuous sliding strip; the list is rendered four times so the loop has no seam. -->
+      <div class="marq" data-reveal>
+        <ul class="logos">
+          {
+            [0, 1, 2, 3].flatMap((copy) =>
+              clients.map((c) => (
+                <li aria-hidden={copy ? 'true' : undefined}>
+                  <Image src={img(c.logo)} alt={copy ? '' : c.name} width={220} height={220} densities={[1, 2]} />
+                </li>
+              )),
+            )
+          }
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -145,25 +156,50 @@ const scope = [
     text-transform: uppercase;
     color: var(--accent);
   }
-  .map {
-    margin: 0 0 1.25rem;
+  .marq {
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
   }
   .logos {
     list-style: none;
     padding: 0;
     margin: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-    gap: 0.75rem;
+    display: flex;
+    width: max-content;
+    animation: marq 60s linear infinite;
+  }
+  .marq:hover .logos {
+    animation-play-state: paused;
+  }
+  @keyframes marq {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marq {
+      overflow-x: auto;
+    }
+    .logos {
+      animation: none;
+    }
   }
   .logos li {
+    flex: none;
+    width: 168px;
+    height: 120px;
+    margin-right: 0.9rem;
     background: #fff;
     border: 1px solid rgb(15 26 44 / 0.1);
     border-radius: var(--radius);
-    aspect-ratio: 1;
     display: grid;
     place-items: center;
-    padding: 0.5rem;
+    box-sizing: border-box;
+  }
+  .logos img {
+    width: 128px;
+    height: 92px;
+    object-fit: contain;
   }
   .quotes {
     columns: 3 300px;
