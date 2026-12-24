@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CTA from '../components/CTA.astro';
+import ClientMap from '../components/ClientMap.astro';
 import { img, company, clients, testimonials } from '../data/site';
 
 const scope = [
@@ -98,9 +99,7 @@ const scope = [
         <h2>Trusted by leading names in edible oil and food processing.</h2>
         <p class="lede">Long-term relationships built through successful project handovers and consistent operational support.</p>
       </div>
-      <figure class="sheet map" data-reveal>
-        <Image src={img('misc/client-map.jpg')} alt="World map of ENN client and partner locations" width={1400} densities={[1, 2]} />
-      </figure>
+      <ClientMap />
       <ul class="logos" data-reveal>
         {clients.map((c) => <li><Image src={img(c.logo)} alt={c.name} width={220} height={220} densities={[1, 2]} /></li>)}
       </ul>

@@ -1,0 +1,258 @@
+---
+/*
+ * Where ENN has delivered plants, on a real interactive map (Leaflet + Esri World Street Map tiles, English labels).
+ * Pins sit on the centre of each state or country, not on individual plant sites.
+ */
+const places = [
+  { name: 'Haryana', at: [29.06, 76.09], group: 'in' },
+  { name: 'Rajasthan', at: [26.6, 74.2], group: 'in' },
+  { name: 'Gujarat', at: [22.7, 71.6], group: 'in' },
+  { name: 'Madhya Pradesh', at: [23.5, 78.3], group: 'in' },
+  { name: 'Chhattisgarh', at: [21.3, 82.0], group: 'in' },
+  { name: 'Maharashtra', at: [19.5, 75.7], group: 'in' },
+  { name: 'Telangana', at: [17.8, 79.1], group: 'in' },
+  { name: 'Odisha', at: [20.5, 84.6], group: 'in' },
+  { name: 'West Bengal', at: [23.0, 87.9], group: 'in' },
+  { name: 'Nepal', at: [28.2, 84.0], group: 'intl' },
+  { name: 'Sri Lanka', at: [7.6, 80.7], group: 'intl' },
+  { name: 'Malaysia', at: [4.0, 102.0], group: 'intl' },
+  { name: 'Kenya', at: [0.2, 37.9], group: 'intl' },
+  { name: 'Nigeria', at: [9.3, 8.0], group: 'intl' },
+  { name: 'Ghana', at: [7.9, -1.1], group: 'intl' },
+];
+const states = places.filter((p) => p.group === 'in');
+const abroad = places.filter((p) => p.group === 'intl');
+---
+
+<div class="cmap" data-reveal>
+  <div class="cmap__fig">
+    <div class="cmap__map" data-places={JSON.stringify(places)} aria-label="Interactive map of the states and countries where ENN has delivered projects"></div>
+    <button class="cmap__reset" type="button">Show all</button>
+  </div>
+
+  <div class="cmap__side">
+    <dl class="cmap__nums">
+      <div>
+        <dt>{abroad.length + 1}</dt>
+        <dd>countries</dd>
+      </div>
+      <div>
+        <dt>{states.length}</dt>
+        <dd>Indian states</dd>
+      </div>
+    </dl>
+    <div>
+      <h3>India</h3>
+      <ul>{states.map((s) => <li><button type="button" data-go={s.name}>{s.name}</button></li>)}</ul>
+    </div>
+    <div>
+      <h3>International</h3>
+      <ul>{abroad.map((s) => <li><button type="button" data-go={s.name}>{s.name}</button></li>)}</ul>
+    </div>
+  </div>
+</div>
+
+<script>
+  import L from 'leaflet';
+  import 'leaflet/dist/leaflet.css';
+
+  document.querySelectorAll<HTMLElement>('.cmap').forEach((root) => {
+    const el = root.querySelector<HTMLElement>('.cmap__map')!;
+    const places: { name: string; at: [number, number]; group: string }[] = JSON.parse(el.dataset.places!);
+
+    const map = L.map(el, { scrollWheelZoom: false, worldCopyJump: true, minZoom: 2, zoomSnap: 0.25 });
+    // Esri's street map: every place name is in English
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 10,
+      attribution: 'Map: Esri, HERE, Garmin, FAO, NOAA, USGS, &copy; OpenStreetMap contributors',
+    }).addTo(map);
+
+    const icon = L.divIcon({ className: 'cmap-pin', html: '<i></i>', iconSize: [26, 34], iconAnchor: [13, 33], tooltipAnchor: [0, -30] });
+    const markers = new Map<string, L.Marker>();
+    for (const p of places) {
+      const m = L.marker(p.at, { icon, title: p.name, alt: p.name }).addTo(map);
+      m.bindTooltip(p.name, { direction: 'top', className: 'cmap-tip', permanent: p.group === 'intl' });
+      markers.set(p.name, m);
+    }
+
+    const all = L.latLngBounds(places.map((p) => p.at));
+    const showAll = (animate = true) => map.fitBounds(all, { padding: [36, 36], animate });
+    showAll(false);
+    // the panel can change size after fonts load or on rotate
+    new ResizeObserver(() => map.invalidateSize()).observe(el);
+
+    root.querySelector('.cmap__reset')!.addEventListener('click', () => {
+      places.forEach((p) => p.group === 'in' && markers.get(p.name)!.closeTooltip());
+      showAll();
+    });
+    root.querySelectorAll<HTMLButtonElement>('[data-go]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const p = places.find((x) => x.name === b.dataset.go)!;
+        map.flyTo(p.at, p.group === 'in' ? 6 : 5.5, { duration: 0.9 });
+        markers.get(p.name)!.openTooltip();
+      }),
+    );
+  });
+</script>
+
+<style>
+  .cmap {
+    display: grid;
+    grid-template-columns: minmax(0, 2.4fr) minmax(220px, 1fr);
+    background: #0b1d33;
+    color: #fff;
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+  }
+  .cmap__fig {
+    position: relative;
+    min-height: 460px;
+    /* keep the map's own layers below the site header */
+    isolation: isolate;
+  }
+  .cmap__map {
+    position: absolute;
+    inset: 0;
+    background: #d4dadc;
+    font-family: var(--font-body);
+  }
+  .cmap__reset {
+    position: absolute;
+    z-index: 500;
+    top: 10px;
+    right: 10px;
+    font: 700 0.8rem var(--font-body);
+    color: #0b1d33;
+    background: #fff;
+    border: 2px solid rgb(0 0 0 / 0.2);
+    border-radius: 4px;
+    padding: 0.35rem 0.7rem;
+    cursor: pointer;
+  }
+  .cmap__reset:hover {
+    background: #f1f4f8;
+  }
+
+  /* pins and labels are created by the map script, so they need global rules */
+  :global(.cmap-pin i) {
+    display: block;
+    width: 26px;
+    height: 26px;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    background: #056fbd;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.45);
+    position: relative;
+  }
+  :global(.cmap-pin i::after) {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    background: #f5a623;
+  }
+  :global(.cmap-pin:hover i) {
+    background: #0b1d33;
+  }
+  :global(.leaflet-tooltip.cmap-tip) {
+    font: 700 0.8rem var(--font-body);
+    color: #fff;
+    background: #0b1d33;
+    border: 0;
+    border-radius: 3px;
+    padding: 0.2rem 0.5rem;
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.3);
+  }
+  :global(.leaflet-tooltip-top.cmap-tip::before) {
+    border-top-color: #0b1d33;
+  }
+
+  .cmap__side {
+    background: #10263f;
+    padding: clamp(1.25rem, 2.5vw, 2rem);
+    display: grid;
+    gap: 1.4rem;
+    align-content: center;
+  }
+  .cmap__nums {
+    margin: 0;
+    display: flex;
+    gap: 2rem;
+    padding-bottom: 1.3rem;
+    border-bottom: 1px solid rgb(255 255 255 / 0.16);
+  }
+  .cmap__nums dt {
+    font-family: var(--font-display);
+    font-stretch: 80%;
+    font-weight: 800;
+    font-size: clamp(2.4rem, 4vw, 3.25rem);
+    line-height: 1;
+    color: #f5a623;
+  }
+  .cmap__nums dd {
+    margin: 0.3rem 0 0;
+    font-size: 0.9rem;
+    color: #d3dce8;
+  }
+  h3 {
+    font-family: var(--font-body);
+    font-stretch: 100%;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #8fc4f3;
+    margin-bottom: 0.6rem;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.4rem;
+  }
+  li button {
+    font: 600 0.86rem var(--font-body);
+    color: #fff;
+    background: none;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid rgb(255 255 255 / 0.28);
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+  li button:hover,
+  li button:focus-visible {
+    background: #056fbd;
+    border-color: #056fbd;
+  }
+
+  /* narrower screens: the map takes the full width and the lists sit in a row beneath it */
+  @media (max-width: 1100px) {
+    .cmap {
+      grid-template-columns: 1fr;
+    }
+    .cmap__fig {
+      min-height: 0;
+      height: clamp(300px, 56vw, 520px);
+    }
+    .cmap__side {
+      grid-template-columns: auto 1.4fr 1fr;
+      align-items: start;
+      gap: 1.75rem;
+    }
+    .cmap__nums {
+      border-bottom: 0;
+      padding-bottom: 0;
+      gap: 1.5rem;
+    }
+  }
+  @media (max-width: 700px) {
+    .cmap__side {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+  }
+</style>
