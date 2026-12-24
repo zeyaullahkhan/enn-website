@@ -9,7 +9,7 @@ import { evExpertise } from '../data/ev';
     evExpertise.map((e, i) => (
       <article class="xp__card" data-reveal style={`--d:${(i % 2) * 80}ms`}>
         <div class="xp__photo">
-          <Image src={img(e.photo)} alt={e.lead} width={320} height={320} fit="cover" position="top" densities={[1, 2]} />
+          <Image src={img(e.photo)} alt={e.lead} width={140} height={140} fit="cover" densities={[1, 2]} />
         </div>
         <div class="xp__txt">
           <span class="mono xp__idx">0{i + 1}</span>
@@ -33,17 +33,17 @@ import { evExpertise } from '../data/ev';
   }
   .xp__card {
     display: grid;
-    grid-template-columns: minmax(0, 150px) 1fr;
+    grid-template-columns: minmax(0, 120px) 1fr;
     gap: 1.4rem;
     align-items: start;
     padding: 1.25rem;
     border: 1px solid var(--line);
-    border-radius: 18px;
+    border-radius: var(--radius);
     background: var(--ink-900);
   }
   .xp__photo {
     aspect-ratio: 1;
-    border-radius: 12px;
+    border-radius: var(--radius);
     overflow: hidden;
     border: 1px solid var(--line-strong);
   }

@@ -63,12 +63,11 @@ const list = items ?? (tag ? videos.filter((v) => v.on.includes(tag)) : videos);
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
     gap: 1rem;
-    align-items: start;
   }
   .vid {
     margin: 0;
     border: 1px solid var(--line);
-    border-radius: 18px;
+    border-radius: var(--radius);
     overflow: hidden;
     background: var(--ink-900);
   }
@@ -76,9 +75,6 @@ const list = items ?? (tag ? videos.filter((v) => v.on.includes(tag)) : videos);
     position: relative;
     aspect-ratio: 16 / 9;
     background: #000;
-  }
-  .vid--tall .vid__box {
-    aspect-ratio: 4 / 5;
   }
   .vid video {
     width: 100%;

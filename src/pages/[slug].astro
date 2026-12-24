@@ -179,7 +179,7 @@ const eyebrow =
     color: var(--text);
   }
   .prose p {
-    color: #b9c5d8;
+    color: var(--muted);
   }
   .steps {
     list-style: none;
@@ -195,8 +195,8 @@ const eyebrow =
     align-items: baseline;
     padding: 0.8rem 1rem;
     border: 1px solid var(--line);
-    border-radius: 10px;
-    background: rgb(255 255 255 / 0.02);
+    border-radius: var(--radius);
+    background: var(--tint);
     font-weight: 500;
   }
   .steps .mono {
@@ -232,7 +232,7 @@ const eyebrow =
     gap: 0.7rem;
     align-items: baseline;
     padding: 0.45rem 0.5rem;
-    border-radius: 8px;
+    border-radius: var(--radius);
     font-size: 0.88rem;
     color: var(--muted);
   }
@@ -241,7 +241,7 @@ const eyebrow =
   }
   .side a:hover {
     color: var(--text);
-    background: rgb(255 255 255 / 0.04);
+    background: var(--tint);
   }
   .side a[aria-current] {
     color: var(--text);

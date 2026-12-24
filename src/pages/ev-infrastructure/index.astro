@@ -10,14 +10,14 @@ import EvClients from '../../components/EvClients.astro';
 import { evBase, evStats, evPillars, disciplines, evSafety, evTicker, evSeven } from '../../data/ev';
 
 const site = (n: number) => img(`ev/field/site-${String(n).padStart(2, '0')}.jpg`);
-const shot = (n: string) => img(`ev/photos/${n}.jpg`);
-/* commissioned sites first, then construction progress */
+const ev = (n: string) => img(`ev/${n}.jpg`);
+/* Only original camera photos here: the photos cropped out of the PDF profile were enlarged scans and looked blurred.
+   Commissioned sites first, then construction progress. */
 const field = [
-  shot('car-charging'), shot('chargezone-night'), shot('charger-row'), site(1), shot('power-cabinets'), site(2),
-  shot('charger-night'), site(3), shot('panel-install'), site(4), shot('dc-chargers'), site(5), site(6), site(7),
-  shot('charger-basement'), site(8), site(9), site(10), site(11), site(12),
+  ev('charging-bay'), ev('photos/blusmart-hub'), site(3), ev('hero-depot-night'), ev('electrical-panel'), site(2),
+  ev('substation'), site(1), site(4), ev('shed-erection'), site(5), site(6), site(7), ev('civil-rebar'),
+  site(8), site(9), site(11), site(12),
 ];
-/* hero uses only full-resolution site photos; the smaller profile photos sit in the strip below */
 const heroSlides = [
   { src: img('ev/hero-depot-night.jpg'), pos: '80% 100%' },
   { src: site(3), pos: '60% 60%' },
@@ -147,8 +147,8 @@ const heroSlides = [
   <section class="section section--paper">
     <div class="wrap split">
       <figure class="shield" data-reveal>
-        <Image src={shot('car-charging')} alt="Electric car charging at an ENN-built charging station" width={900} height={640} fit="cover" densities={[1, 2]} />
-        <figcaption class="mono">Commissioned fast-charging bay with canopy, bollards and fire point</figcaption>
+        <Image src={ev('site-team')} alt="ENN site crew in helmets and high-visibility vests" width={900} height={640} fit="cover" densities={[1, 2]} />
+        <figcaption class="mono">ENN site crew in helmets and high-visibility vests</figcaption>
       </figure>
       <div class="safety" data-reveal style="--d:120ms">
         <span class="eyebrow">Safety first</span>
@@ -267,20 +267,17 @@ const heroSlides = [
     min-height: min(100svh, 900px);
     padding-top: calc(var(--header-h) + clamp(3rem, 9vh, 6rem));
     display: grid;
-    align-content: space-between;
-    gap: clamp(3rem, 7vh, 5rem);
+    align-content: end;
+    gap: clamp(2.5rem, 6vh, 4rem);
     overflow: hidden;
-  }
-  .hero :global(.slide) {
-    filter: saturate(0.85);
+    background: var(--navy);
   }
   .hero__shade {
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(90deg, rgb(8 20 26 / 0.9) 0%, rgb(8 20 26 / 0.55) 38%, rgb(8 20 26 / 0.1) 75%),
-      linear-gradient(0deg, var(--ink-900) 0%, transparent 22%),
-      radial-gradient(600px 400px at 80% 20%, rgb(58 214 138 / 0.18), transparent 70%);
+      linear-gradient(0deg, rgb(4 21 20 / 0.95) 0%, rgb(4 21 20 / 0.84) 40%, rgb(4 21 20 / 0.42) 78%, rgb(4 21 20 / 0.3) 100%),
+      linear-gradient(180deg, rgb(4 21 20 / 0.7) 0%, transparent 20%);
   }
   .hero__in {
     position: relative;
@@ -290,13 +287,19 @@ const heroSlides = [
   }
   .hero h1 {
     max-width: 13ch;
+    text-transform: uppercase;
+  }
+  .hero .eyebrow {
+    color: #fff;
+    padding-left: 0.9rem;
+    border-left: 3px solid var(--accent);
   }
   .hero h1 em {
     font-style: normal;
     color: var(--accent);
   }
   .hero .lede {
-    color: #c5d6d2;
+    color: #eef2f7;
     max-width: 54ch;
   }
   .hero__act {
@@ -364,7 +367,7 @@ const heroSlides = [
 
   .disc {
     border: 1px solid var(--line);
-    border-radius: 18px;
+    border-radius: var(--radius);
     overflow: hidden;
     background: var(--ink-900);
     display: grid;
@@ -432,7 +435,7 @@ const heroSlides = [
   .fleet {
     position: relative;
     margin: 0 0 1.25rem;
-    border-radius: 22px;
+    border-radius: var(--radius);
     overflow: hidden;
     border: 1px solid var(--line);
   }
@@ -480,7 +483,7 @@ const heroSlides = [
   .shield img {
     width: 100%;
     height: auto;
-    border-radius: 20px;
+    border-radius: var(--radius);
     box-shadow: 0 24px 60px -30px rgb(15 26 44 / 0.55);
   }
   .shield figcaption {
@@ -517,7 +520,7 @@ const heroSlides = [
     background: #fff;
     border: 1px solid rgb(15 26 44 / 0.1);
     border-left: 3px solid var(--green-deep);
-    border-radius: 10px;
+    border-radius: var(--radius);
     padding: 0.9rem 1rem;
     display: grid;
     gap: 0.15rem;

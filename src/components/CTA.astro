@@ -27,22 +27,25 @@ const {
 </section>
 
 <style>
+  /* contact band in the logo's blue and gold; EV pages keep their dark green */
   .cta {
-    padding-block: var(--section);
+    background: #056fbd;
+    --muted: #ffffff;
+    --eyebrow: #fff;
+    border-top: 4px solid var(--accent);
+  }
+  :global([data-theme='ev']) .cta {
+    background: var(--navy);
+    --muted: #d5e4df;
+    --eyebrow: var(--accent);
   }
   .cta__box {
-    border: 1px solid var(--line-strong);
-    border-radius: 24px;
-    padding: clamp(2rem, 5vw, 4rem);
+    padding-block: clamp(2.75rem, 5vw, 4rem);
     display: flex;
     flex-wrap: wrap;
     align-items: end;
     justify-content: space-between;
     gap: 2rem;
-    background:
-      radial-gradient(600px 300px at 100% 0%, color-mix(in srgb, var(--accent) calc(0.16 * 100%), transparent), transparent 70%),
-      radial-gradient(600px 300px at 0% 100%, rgb(59 140 240 / 0.2), transparent 70%),
-      var(--ink-800);
   }
   .cta__txt {
     display: grid;

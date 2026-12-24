@@ -81,10 +81,10 @@ const { slides, interval = 4000 } = Astro.props;
   .slide {
     object-fit: cover;
     opacity: 0;
-    transform: scale(1.06);
+    transform: scale(1.08);
     transition:
-      opacity 1.2s ease,
-      transform 7s linear;
+      opacity 1.4s ease,
+      transform 9s ease-out;
   }
   .slide.on {
     opacity: 1;

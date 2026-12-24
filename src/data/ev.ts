@@ -162,14 +162,14 @@ export const evTicker = [
 
 /* Units deployed per client, from the ENN EV infrastructure company profile */
 export const evClients = [
-  { name: 'BluSmart', logo: 'clients-ev/blusmart.png', units: 1814 },
-  { name: 'Charge+Zone', logo: 'clients-ev/chargezone.png', units: 835 },
-  { name: 'VE Commercial Vehicles', logo: 'clients-ev/ve-commercial.png', units: 240 },
-  { name: 'Jindal Power', logo: 'clients-ev/jindal-power.png', units: 44 },
-  { name: 'Magna Yuma', logo: 'clients-ev/yuma.png', units: 42 },
-  { name: 'Jio-bp', logo: 'clients-ev/jio-bp.png', units: 38 },
+  { name: 'BluSmart', logo: 'clients-ev/blusmart.svg', units: 1814 },
+  { name: 'Charge+Zone', logo: 'clients-ev/chargezone.svg', units: 835 },
+  { name: 'VE Commercial Vehicles', logo: 'clients-ev/ve-commercial.svg', units: 240 },
+  { name: 'Jindal Power', logo: 'clients-ev/jindal-power.svg', units: 44 },
+  { name: 'Magna Yuma', logo: 'clients-ev/yuma.svg', units: 42 },
+  { name: 'Jio-bp', logo: 'clients-ev/jio-bp.svg', units: 38 },
   { name: 'Statiq', logo: 'clients-ev/statiq.png', units: 33 },
-  { name: 'Indus Towers', logo: 'clients-ev/indus-towers.png', units: 32 },
+  { name: 'Indus Towers', logo: 'clients-ev/indus-towers.svg', units: 32 },
   { name: 'Adani Power', logo: 'clients-ev/adani-power.png', units: 31 },
 ];
 

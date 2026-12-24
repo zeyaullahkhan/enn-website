@@ -107,7 +107,7 @@ import { evBase, evnoaRange, evnoaSpecs, evJourney } from '../../data/ev';
     display: grid;
     grid-template-columns: minmax(0, 0.8fr) 1fr;
     border: 1px solid var(--line);
-    border-radius: 18px;
+    border-radius: var(--radius);
     overflow: hidden;
     background: var(--ink-900);
   }
@@ -171,7 +171,7 @@ import { evBase, evnoaRange, evnoaSpecs, evJourney } from '../../data/ev';
   }
   .specs dl div {
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: var(--radius);
     padding: 1rem 1.1rem;
     display: grid;
     gap: 0.35rem;

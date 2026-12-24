@@ -17,12 +17,12 @@ const heroSlides = [
   { src: img('misc/yard-vessels.jpg'), pos: '60% 60%' },
   { src: img('ev/photos/blusmart-hub.jpg'), pos: '70% 75%' },
   { src: img('ev/hero-depot-night.jpg'), pos: '80% 100%' },
-  { src: gallery[10], pos: '60% 50%' },
+  { src: gallery[9], pos: '60% 50%' },
   { src: img('ev/field/site-03.jpg'), pos: '60% 60%' },
-  { src: gallery[8], pos: '60% 50%' },
+  { src: gallery[7], pos: '60% 50%' },
   { src: img('ev/substation.jpg'), pos: '50% 50%' },
 ];
-const teaser = [8, 13, 23, 10, 19, 17].map((i) => gallery[i]);
+const teaser = [7, 12, 22, 9, 18, 16].map((i) => gallery[i]);
 ---
 
 <Base>
@@ -68,7 +68,7 @@ const teaser = [8, 13, 23, 10, 19, 17].map((i) => gallery[i]);
       </div>
       <div class="divs__grid">
         <a class="div div--oil" href="/edible-oil-process/" data-reveal>
-          <Image src={gallery[10]} alt="" width={900} height={560} fit="cover" densities={[1, 2]} />
+          <Image src={gallery[9]} alt="" width={900} height={560} fit="cover" densities={[1, 2]} />
           <div class="div__txt">
             <span class="mono">Division 01</span>
             <h3>Oil &amp; fats process plants</h3>
@@ -229,7 +229,7 @@ const teaser = [8, 13, 23, 10, 19, 17].map((i) => gallery[i]);
   </section>
 
   <!-- VIDEOS -->
-  <section class="section">
+  <section class="section section--dark">
     <div class="wrap">
       <div class="section-head" data-reveal>
         <span class="eyebrow">On video</span>
@@ -274,15 +274,21 @@ const teaser = [8, 13, 23, 10, 19, 17].map((i) => gallery[i]);
         <p class="lede">Long-term relationships built on successful project handovers and consistent operational support.</p>
       </div>
 
-      <ul class="logos" data-reveal>
+    </div>
+    <div class="marq" data-reveal>
+      <ul class="logos">
         {
-          clients.map((c) => (
-            <li>
-              <Image src={img(c.logo)} alt={c.name} width={220} height={220} densities={[1, 2]} />
-            </li>
-          ))
+          [0, 1, 2, 3].flatMap((copy) =>
+            clients.map((c) => (
+              <li aria-hidden={copy ? 'true' : undefined}>
+                <Image src={img(c.logo)} alt={copy ? '' : c.name} width={220} height={220} densities={[1, 2]} />
+              </li>
+            )),
+          )
         }
       </ul>
+    </div>
+    <div class="wrap">
 
       <div class="quotes">
         {
@@ -315,8 +321,40 @@ const teaser = [8, 13, 23, 10, 19, 17].map((i) => gallery[i]);
       }
       if (focus) tab.focus();
     };
+    /* keep the panel area as tall as the tallest stage so the page does not jump while stages change */
+    const panels = root.querySelector<HTMLElement>('.px__panels')!;
+    const fit = () => {
+      const all = [...panels.children] as HTMLElement[];
+      const was = all.map((p) => p.hidden);
+      all.forEach((p) => (p.hidden = false));
+      panels.style.minHeight = '';
+      const h = Math.max(...all.map((p) => p.offsetHeight));
+      all.forEach((p, n) => (p.hidden = was[n]));
+      panels.style.minHeight = `${h}px`;
+    };
+    addEventListener('load', fit);
+    addEventListener('resize', fit);
+
+    /* auto-advance every 2 s while on screen; pauses under the pointer or keyboard focus, stops once a stage is chosen */
+    let auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let seen = false;
+    let held = false;
+    new IntersectionObserver(([e]) => (seen = e.isIntersecting), { threshold: 0.3 }).observe(root);
+    root.addEventListener('pointerenter', () => (held = true));
+    root.addEventListener('pointerleave', () => (held = false));
+    root.addEventListener('focusin', () => (held = true));
+    root.addEventListener('focusout', () => (held = false));
+    setInterval(() => {
+      if (!auto || !seen || held || document.hidden) return;
+      const i = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
+      select(tabs[(i + 1) % tabs.length]);
+    }, 2000);
+
     tabs.forEach((t, i) => {
-      t.addEventListener('click', () => select(t));
+      t.addEventListener('click', () => {
+        auto = false;
+        select(t);
+      });
       t.addEventListener('keydown', (e) => {
         const d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
         if (!d) return;
@@ -334,21 +372,17 @@ const teaser = [8, 13, 23, 10, 19, 17].map((i) => gallery[i]);
     min-height: min(100svh, 900px);
     padding-top: calc(var(--header-h) + clamp(3rem, 9vh, 6rem));
     display: grid;
-    align-content: space-between;
-    gap: clamp(3rem, 7vh, 5rem);
+    align-content: end;
+    gap: clamp(2.5rem, 6vh, 4rem);
     overflow: hidden;
-    border-bottom: 1px solid var(--line);
-  }
-  .hero :global(.slide) {
-    filter: saturate(0.8) contrast(1.05);
+    background: var(--navy);
   }
   .hero__shade {
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(90deg, rgb(10 18 32 / 0.96) 0%, rgb(10 18 32 / 0.8) 40%, rgb(10 18 32 / 0.15) 100%),
-      linear-gradient(0deg, var(--ink-900) 2%, transparent 38%),
-      linear-gradient(180deg, rgb(10 18 32 / 0.6) 0%, transparent 22%);
+      linear-gradient(0deg, rgb(7 20 35 / 0.95) 0%, rgb(7 20 35 / 0.84) 40%, rgb(7 20 35 / 0.42) 78%, rgb(7 20 35 / 0.3) 100%),
+      linear-gradient(180deg, rgb(7 20 35 / 0.7) 0%, transparent 20%);
   }
   .hero__in {
     position: relative;
@@ -357,7 +391,13 @@ const teaser = [8, 13, 23, 10, 19, 17].map((i) => gallery[i]);
     justify-items: start;
   }
   .hero h1 {
-    max-width: 16ch;
+    max-width: 14ch;
+    text-transform: uppercase;
+  }
+  .hero .eyebrow {
+    color: #fff;
+    padding-left: 0.9rem;
+    border-left: 3px solid var(--accent);
   }
   .hero h1 em {
     font-style: normal;
@@ -369,8 +409,8 @@ const teaser = [8, 13, 23, 10, 19, 17].map((i) => gallery[i]);
   .btn--green {
     --bg: var(--green);
   }
-  .btn--green:hover {
-    background: color-mix(in srgb, var(--green), white 22%);
+  .btn--green {
+    border-color: var(--green);
   }
 
   /* divisions */
@@ -380,22 +420,20 @@ const teaser = [8, 13, 23, 10, 19, 17].map((i) => gallery[i]);
     gap: 1.1rem;
   }
   .div {
-    --c: var(--amber);
+    --c: #f5a623;
     position: relative;
-    border-radius: 22px;
+    border-radius: var(--radius);
     overflow: hidden;
-    border: 1px solid var(--line);
-    min-height: 420px;
+    border-bottom: 4px solid var(--c);
+    color: #fff;
+    min-height: 480px;
     display: grid;
     align-items: end;
     isolation: isolate;
     transition: border-color 0.25s ease;
   }
   .div--ev {
-    --c: var(--green);
-  }
-  .div:hover {
-    border-color: var(--c);
+    --c: #3ad68a;
   }
   .div img {
     position: absolute;
@@ -404,7 +442,6 @@ const teaser = [8, 13, 23, 10, 19, 17].map((i) => gallery[i]);
     height: 100%;
     object-fit: cover;
     z-index: -2;
-    filter: saturate(0.7);
     transition: transform 0.7s ease;
   }
   .div:hover img {
@@ -415,9 +452,7 @@ const teaser = [8, 13, 23, 10, 19, 17].map((i) => gallery[i]);
     position: absolute;
     inset: 0;
     z-index: -1;
-    background:
-      linear-gradient(0deg, rgb(6 11 20 / 0.96) 20%, rgb(6 11 20 / 0.35) 75%),
-      radial-gradient(500px 260px at 0% 100%, color-mix(in srgb, var(--c) 28%, transparent), transparent 70%);
+    background: linear-gradient(0deg, rgb(7 20 35 / 0.94) 12%, rgb(7 20 35 / 0.5) 55%, rgb(7 20 35 / 0.05) 100%);
   }
   .div__txt {
     padding: clamp(1.5rem, 3vw, 2.25rem);
@@ -435,15 +470,16 @@ const teaser = [8, 13, 23, 10, 19, 17].map((i) => gallery[i]);
     font-size: clamp(1.5rem, 2.6vw, 2rem);
   }
   .div__txt p {
-    color: #c3cee0;
+    color: #eef2f7;
     max-width: 46ch;
   }
   .div__txt .link {
-    color: var(--c);
+    color: #fff;
+    text-decoration-color: var(--c);
     margin-top: 0.3rem;
   }
   .hero .lede {
-    color: #c3cee0;
+    color: #eef2f7;
     max-width: 54ch;
   }
   .hero__act {
@@ -469,8 +505,11 @@ const teaser = [8, 13, 23, 10, 19, 17].map((i) => gallery[i]);
     border-left: 1px solid var(--line);
   }
   .stats dt {
-    font-size: clamp(1.5rem, 3vw, 2.1rem);
-    font-weight: 500;
+    font-family: var(--font-display);
+    font-stretch: 80%;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1;
+    font-weight: 800;
     color: var(--text);
     letter-spacing: -0.02em;
   }
@@ -507,7 +546,7 @@ const teaser = [8, 13, 23, 10, 19, 17].map((i) => gallery[i]);
     align-items: end;
     padding: 1.25rem;
     border: 1px solid var(--line);
-    border-radius: 20px;
+    border-radius: var(--radius);
     background: var(--ink-800);
   }
   .lead__photo {
@@ -558,7 +597,8 @@ const teaser = [8, 13, 23, 10, 19, 17].map((i) => gallery[i]);
     gap: 0.9rem;
     align-items: baseline;
     padding: 0.72rem 1rem;
-    font-size: 0.95rem;
+    font-size: 0.98rem;
+    font-weight: 500;
     color: var(--muted);
     margin-left: -1px;
     border-left: 2px solid transparent;
@@ -578,6 +618,7 @@ const teaser = [8, 13, 23, 10, 19, 17].map((i) => gallery[i]);
     outline-offset: -2px;
   }
   .px__tabs button[aria-selected='true'] {
+    font-weight: 700;
     color: var(--text);
     border-left-color: var(--accent);
     background: linear-gradient(90deg, color-mix(in srgb, var(--accent) calc(0.12 * 100%), transparent), transparent);
@@ -756,6 +797,7 @@ const teaser = [8, 13, 23, 10, 19, 17].map((i) => gallery[i]);
     color: var(--accent);
   }
   .ind__lbl strong {
+    color: #fff;
     font-family: var(--font-display);
     font-size: 1.2rem;
     font-weight: 600;
@@ -774,22 +816,52 @@ const teaser = [8, 13, 23, 10, 19, 17].map((i) => gallery[i]);
   }
 
   /* clients */
+  /* client logos: one continuous sliding strip (the list is rendered twice for a seamless loop) */
+  .marq {
+    overflow: hidden;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  }
   .logos {
     list-style: none;
     padding: 0;
-    margin: 0 0 clamp(2.5rem, 5vw, 4rem);
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-    gap: 0.75rem;
+    margin: 0;
+    display: flex;
+    width: max-content;
+    animation: marq 60s linear infinite;
+  }
+  .marq:hover .logos {
+    animation-play-state: paused;
   }
   .logos li {
+    flex: none;
+    width: 168px;
+    height: 120px;
+    margin-right: 0.9rem;
     background: #fff;
     border: 1px solid rgb(15 26 44 / 0.1);
     border-radius: var(--radius);
-    aspect-ratio: 1;
     display: grid;
     place-items: center;
-    padding: 0.5rem;
+    padding: 0.6rem 1.2rem;
+  }
+  .logos li :global(img) {
+    max-height: 96px;
+    width: auto;
+    object-fit: contain;
+  }
+  @keyframes marq {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marq {
+      overflow-x: auto;
+    }
+    .logos {
+      animation: none;
+    }
   }
   .quotes {
     display: grid;

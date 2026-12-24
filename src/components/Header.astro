@@ -79,8 +79,7 @@ const path = Astro.url.pathname;
   }
   .hdr.scrolled,
   .hdr.open {
-    background: color-mix(in srgb, var(--ink-900) 85%, transparent);
-    backdrop-filter: blur(14px);
+    background: var(--ink-900);
     border-bottom-color: var(--line);
   }
   .hdr__in {
@@ -131,8 +130,8 @@ const path = Astro.url.pathname;
     font-size: 0.9rem;
     white-space: nowrap;
     font-weight: 500;
-    color: var(--muted);
-    border-radius: 8px;
+    color: #ffffff;
+    border-radius: var(--radius);
     transition: color 0.2s ease;
   }
   .nav > ul > li > a:hover,
@@ -165,7 +164,7 @@ const path = Astro.url.pathname;
     border-radius: var(--radius);
     padding: 0.5rem;
     min-width: 250px;
-    box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.6);
+    box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.5);
   }
   .menu > ul.wide {
     display: grid;
@@ -176,7 +175,7 @@ const path = Astro.url.pathname;
     gap: 0.75rem;
     align-items: baseline;
     padding: 0.55rem 0.75rem;
-    border-radius: 8px;
+    border-radius: var(--radius);
     font-size: 0.9rem;
     color: var(--text);
   }
@@ -193,7 +192,6 @@ const path = Astro.url.pathname;
     height: 7px;
     border-radius: 50%;
     background: var(--green);
-    box-shadow: 0 0 10px var(--green);
   }
   .nav > ul > li.ev .menu .mono {
     color: var(--green);
@@ -208,7 +206,7 @@ const path = Astro.url.pathname;
     height: 44px;
     background: none;
     border: 1px solid var(--line-strong);
-    border-radius: 10px;
+    border-radius: var(--radius);
     cursor: pointer;
     position: relative;
   }

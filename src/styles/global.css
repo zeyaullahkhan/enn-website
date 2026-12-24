@@ -1,51 +1,99 @@
-@import '@fontsource-variable/space-grotesk';
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/manrope';
 
+/*
+ * Design: a light, photo-led industrial site in ENN's own navy and orange.
+ * Pages are white paper with navy ink; heroes, the header, the footer and a few bands are navy.
+ * Square corners, hairline rules, no glows or gradients. EV pages swap orange for green.
+ *
+ * The --ink-* names are historical: on light surfaces --ink-900 is the page and --ink-800 the tint.
+ * Dark surfaces (see "dark surfaces" below) redefine the same tokens, so components work on both.
+ */
 :root {
-  --ink-950: #060b14;
-  --ink-900: #0a1220;
-  --ink-800: #0f1a2c;
-  --ink-700: #16243a;
-  --line: rgb(148 170 204 / 0.14);
-  --line-strong: rgb(148 170 204 / 0.28);
-  --text: #e7edf6;
-  --muted: #93a3ba;
-  --blue: #3b8cf0;
-  --blue-deep: #1f6fd0;
-  --amber: #f3b233;
-  --green: #3ad68a;
-  --green-deep: #0f9d5c;
-  /* division accent: amber for process plants, green for EV & power infrastructure */
+  --navy: #0b1d33;
+  --navy-2: #10263f;
+  --navy-3: #071423;
+
+  --ink-950: var(--navy-3); /* always dark: text on accent fills, deepest surfaces */
+  --ink-900: #ffffff;
+  --ink-800: #f2f4f6;
+  --ink-700: #e4e8ec;
+  --line: rgb(11 29 51 / 0.13);
+  --line-strong: rgb(11 29 51 / 0.3);
+  --tint: rgb(11 29 51 / 0.035);
+  --text: #0a1626;
+  --muted: #36435a;
+  --blue: #056fbd; /* the blue of the ENN logo */
+  --blue-deep: #045a9a;
+  --eyebrow: var(--blue);
+  --amber: #c8640a;
+  --green: #0c8a4f;
+  --green-deep: #0c8a4f;
+  /* division accent: orange for process plants, green for EV & power infrastructure */
   --accent: var(--amber);
-  --glow: rgb(59 140 240 / 0.18);
-  --paper: #f3f5f9;
-  --paper-ink: #0f1a2c;
-  --paper-muted: #55647a;
+  --btn-bg: var(--blue);
+  --btn-fg: #ffffff;
+  --glow: transparent;
+  --paper: #f2f4f6;
+  --paper-ink: #0a1626;
+  --paper-muted: #36435a;
 
-  --font-display: 'Space Grotesk Variable', system-ui, sans-serif;
-  --font-body: 'Inter Variable', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --font-display: 'Archivo Variable', 'Arial Narrow', system-ui, sans-serif;
+  --font-body: 'Manrope Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: var(--font-body);
 
-  --wrap: 1200px;
+  --wrap: 1240px;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
-  --radius: 14px;
-  --section: clamp(4.5rem, 9vw, 7.5rem);
+  --radius: 3px;
+  --section: clamp(3rem, 5.5vw, 4.75rem);
   --header-h: 72px;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 [data-theme='ev'] {
   --accent: var(--green);
-  --glow: rgb(58 214 138 / 0.16);
-  --ink-900: #08141a;
-  --ink-800: #0c1c22;
-  --ink-950: #050d11;
-  --line: rgb(150 200 190 / 0.14);
-  --line-strong: rgb(150 200 190 / 0.28);
+  --eyebrow: var(--green);
+  --btn-bg: var(--navy);
 }
-[data-theme='ev'] .section--paper .eyebrow {
-  color: var(--green-deep);
+
+/* ---------- dark surfaces ---------- */
+.dark,
+.hdr,
+.hero,
+.ph,
+.ftr,
+.cta,
+.sub,
+.lb,
+.section--dark {
+  --ink-900: var(--navy);
+  --ink-800: var(--navy-2);
+  --ink-700: #17314f;
+  --line: rgb(190 208 232 / 0.16);
+  --line-strong: rgb(190 208 232 / 0.34);
+  --tint: rgb(255 255 255 / 0.05);
+  --text: #ffffff;
+  --muted: #d3dce8;
+  --blue: #7fb4f5;
+  --amber: #f5a623;
+  --green: #3ad68a;
+  --ink-950: var(--navy-3);
+  --accent: var(--amber);
+  --eyebrow: var(--accent);
+  --btn-bg: var(--accent);
+  --btn-fg: var(--navy-3);
+  color: var(--text);
+  color-scheme: dark;
+}
+[data-theme='ev'] :is(.dark, .hdr, .hero, .ph, .ftr, .cta, .sub, .lb, .section--dark) {
+  --navy: #07201f;
+  --navy-2: #0b2b29;
+  --navy-3: #041514;
+  --accent: var(--green);
+  --eyebrow: var(--green);
+  --ink-700: #123a37;
+  --line: rgb(160 215 200 / 0.16);
+  --line-strong: rgb(160 215 200 / 0.34);
 }
 
 *,
@@ -65,9 +113,9 @@ body {
   background: var(--ink-900);
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 1rem;
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.6;
   overflow-x: hidden;
 }
 
@@ -91,22 +139,28 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  font-stretch: 88%;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
   margin: 0;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-size: clamp(2.7rem, 6.4vw, 5.25rem);
+  font-weight: 800;
+  font-stretch: 80%;
+  line-height: 0.98;
 }
 h2 {
-  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  font-size: clamp(2rem, 4vw, 3.25rem);
 }
 h3 {
-  font-size: 1.25rem;
-  letter-spacing: -0.01em;
+  font-size: 1.3rem;
+  font-stretch: 92%;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
 }
 
 p {
@@ -117,12 +171,11 @@ p {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 4px;
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--ink-950);
+  background: var(--blue);
+  color: #fff;
 }
 
 /* ---------- layout ---------- */
@@ -136,58 +189,39 @@ p {
   position: relative;
 }
 
-.section--alt {
-  background: var(--ink-800);
-  border-block: 1px solid var(--line);
-}
-
+.section--alt,
 .section--paper {
-  background: var(--paper);
-  color: var(--paper-ink);
-  color-scheme: light;
+  background: var(--ink-800);
 }
-.section--paper .lede,
-.section--paper .muted {
-  color: var(--paper-muted);
+.section--dark {
+  background: var(--ink-900);
 }
-.section--paper .eyebrow {
-  color: var(--blue-deep);
+/* two sections on the same background share one gap instead of stacking two */
+.section:not(.section--alt, .section--paper, .section--dark) + .section:not(.section--alt, .section--paper, .section--dark),
+.section:is(.section--alt, .section--paper) + .section:is(.section--alt, .section--paper),
+.section--dark + .section--dark {
+  padding-top: 0;
 }
 
-/* faint engineering grid */
+/* decorative grid from the old design: retired */
 .gridlines {
-  background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 100%);
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
+  display: none;
 }
 
 /* ---------- type helpers ---------- */
 .eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--accent);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-}
-.eyebrow::before {
-  content: '';
-  width: 22px;
-  height: 1px;
-  background: currentColor;
+  color: var(--eyebrow);
 }
 
 .lede {
-  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
-  color: var(--muted);
+  font-size: clamp(1.1rem, 1.5vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--text);
   max-width: 62ch;
 }
 
@@ -195,16 +229,17 @@ p {
   color: var(--muted);
 }
 
+/* was a monospace label face; now the body face with aligned digits */
 .mono {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-variant-numeric: tabular-nums;
 }
 
 .section-head {
   display: grid;
-  gap: 1rem;
-  margin-bottom: clamp(2.25rem, 5vw, 3.5rem);
-  max-width: 760px;
+  gap: 0.9rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  max-width: 820px;
 }
 
 .prose {
@@ -216,34 +251,41 @@ p {
 
 /* ---------- buttons ---------- */
 .btn {
-  --bg: var(--accent);
-  --fg: var(--ink-950);
+  --bg: var(--btn-bg);
+  --fg: var(--btn-fg);
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.85rem 1.4rem;
-  border-radius: 999px;
+  gap: 0.7rem;
+  padding: 0.95rem 1.5rem;
+  border-radius: var(--radius);
   background: var(--bg);
   color: var(--fg);
   font-weight: 600;
   font-size: 0.95rem;
-  border: 1px solid transparent;
+  letter-spacing: 0.01em;
+  border: 1px solid var(--bg);
   cursor: pointer;
   transition:
-    transform 0.2s ease,
     background 0.2s ease,
+    color 0.2s ease,
     border-color 0.2s ease;
   white-space: nowrap;
 }
 .btn:hover {
-  transform: translateY(-2px);
-  background: color-mix(in srgb, var(--accent), white 22%);
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+:is(.dark, .hdr, .hero, .ph, .ftr, .cta, .sub, .section--dark) .btn:hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--navy-3);
 }
 .btn .arrow {
   transition: transform 0.2s ease;
 }
 .btn:hover .arrow {
-  transform: translateX(3px);
+  transform: translateX(4px);
 }
 .btn--ghost {
   background: transparent;
@@ -251,12 +293,9 @@ p {
   border-color: var(--line-strong);
 }
 .btn--ghost:hover {
-  background: rgb(255 255 255 / 0.06);
+  background: var(--text);
   border-color: var(--text);
-}
-.section--paper .btn--ghost {
-  color: var(--paper-ink);
-  border-color: rgb(15 26 44 / 0.25);
+  color: var(--ink-900);
 }
 
 .link {
@@ -264,42 +303,45 @@ p {
   align-items: center;
   gap: 0.45rem;
   font-weight: 600;
-  font-size: 0.92rem;
-  color: var(--blue);
+  font-size: 0.95rem;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
 }
 .link:hover {
-  color: var(--accent);
+  color: var(--blue);
 }
 
 /* ---------- cards ---------- */
 .card {
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.035), rgb(255 255 255 / 0.01));
+  background: var(--ink-900);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-top: 3px solid var(--blue);
+  border-radius: 0;
   padding: 1.6rem;
   display: grid;
   gap: 0.8rem;
   align-content: start;
   transition:
-    border-color 0.25s ease,
-    transform 0.25s ease,
-    background 0.25s ease;
+    border-color 0.2s ease,
+    background 0.2s ease;
   position: relative;
 }
 a.card:hover {
-  border-color: var(--blue);
-  transform: translateY(-3px);
-  background: linear-gradient(180deg, rgb(59 140 240 / 0.1), rgb(255 255 255 / 0.01));
+  border-top-color: var(--accent);
+  background: var(--ink-800);
 }
 .card .idx {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
   color: var(--accent);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.06em;
 }
 .card p {
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 0.98rem;
 }
 
 .grid {
@@ -329,20 +371,15 @@ a.card:hover {
   margin: 0;
 }
 .chips li {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.85rem;
+  font-weight: 500;
   padding: 0.4rem 0.8rem;
   border: 1px solid var(--line-strong);
-  border-radius: 999px;
+  border-radius: var(--radius);
   color: var(--text);
-}
-.section--paper .chips li {
-  border-color: rgb(15 26 44 / 0.2);
-  color: var(--paper-ink);
 }
 
 .frame {
-  border: 1px solid var(--line);
   border-radius: var(--radius);
   overflow: hidden;
   background: var(--ink-800);
@@ -357,21 +394,20 @@ a.card:hover {
 .sheet {
   background: #fff;
   border-radius: var(--radius);
-  border: 1px solid rgb(15 26 44 / 0.12);
+  border: 1px solid rgb(11 29 51 / 0.16);
   padding: clamp(0.75rem, 2vw, 1.5rem);
-  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.45);
 }
 .sheet img {
   width: 100%;
   margin-inline: auto;
 }
 .sheet figcaption {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--paper-muted);
-  border-top: 1px solid rgb(15 26 44 / 0.12);
+  border-top: 1px solid rgb(11 29 51 / 0.12);
   margin-top: 0.9rem;
   padding-top: 0.7rem;
   display: flex;
@@ -379,19 +415,68 @@ a.card:hover {
   gap: 1rem;
 }
 
-/* ---------- scroll reveal ---------- */
+/* ---------- motion ---------- */
+/* page-to-page cross-fade in browsers that support it */
+@view-transition {
+  navigation: auto;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .js [data-reveal] {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(14px);
     transition:
-      opacity 0.7s ease,
-      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+      opacity 0.6s ease,
+      transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
     transition-delay: var(--d, 0ms);
   }
   .js [data-reveal].in {
     opacity: 1;
     transform: none;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.28s;
+  }
+
+  /* photos drift slightly as they cross the screen (scroll-driven, no JavaScript) */
+  @supports (animation-timeline: view()) {
+    .drift img {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    @keyframes drift {
+      from {
+        transform: scale(1.12) translateY(-4%);
+      }
+      to {
+        transform: scale(1.12) translateY(4%);
+      }
+    }
+  }
+}
+
+/* reading progress along the top edge (scroll-driven, no JavaScript) */
+@supports (animation-timeline: scroll()) {
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: var(--accent);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    animation: progress linear both;
+    animation-timeline: scroll(root);
+    z-index: 200;
+    pointer-events: none;
+  }
+  @keyframes progress {
+    to {
+      transform: scaleX(1);
+    }
   }
 }
 
@@ -405,16 +490,4 @@ a.card:hover {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-/* EV division: links follow the green accent */
-[data-theme='ev'] .link {
-  color: var(--accent);
-}
-[data-theme='ev'] .link:hover {
-  color: var(--text);
-}
-[data-theme='ev'] a.card:hover {
-  border-color: var(--accent);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 10%, transparent), rgb(255 255 255 / 0.01));
 }
