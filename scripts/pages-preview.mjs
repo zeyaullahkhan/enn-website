@@ -36,7 +36,7 @@ for (const file of walk(out)) {
   if (file.endsWith('.html')) {
     let s = readFileSync(file, 'utf8');
     s = s
-      .replace(new RegExp(`\\b(href|src|poster|action|data-full)="${rooted}`, 'g'), `$1="${base}/`)
+      .replace(new RegExp(`\\b(href|src|poster|action|data-full|data-mark)="${rooted}`, 'g'), `$1="${base}/`)
       .replace(/\bsrcset="([^"]*)"/g, (_, v) =>
         `srcset="${v.split(',').map((u) => u.replace(new RegExp(`^(\\s*)${rooted}`), `$1${base}/`)).join(',')}"`,
       )
