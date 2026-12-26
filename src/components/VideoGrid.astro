@@ -6,15 +6,20 @@ interface Props {
   /** Show only videos tagged with this page slug; omit to show all. */
   tag?: string;
   items?: Video[];
+  /** Show the videos as a continuously sliding strip. */
+  slide?: boolean;
 }
-const { tag, items } = Astro.props;
-const list = items ?? (tag ? videos.filter((v) => v.on.includes(tag)) : videos);
+const { tag, items, slide } = Astro.props;
+const base = items ?? (tag ? videos.filter((v) => v.on.includes(tag)) : videos);
+/* the strip needs the list twice so the loop has no seam */
+const list = (slide ? [0, 1] : [0]).flatMap((copy) => base.map((v) => ({ ...v, copy })));
 ---
 
-<div class="vg">
+<div class:list={[{ vgq: slide }]} data-reveal={slide ? '' : undefined}>
+<div class:list={['vg', { 'vg--slide': slide }]}>
   {
     list.map((v, i) => (
-      <figure class:list={['vid', { 'vid--tall': v.tall }]} data-reveal style={`--d:${(i % 3) * 70}ms`}>
+      <figure class:list={['vid', { 'vid--tall': v.tall }]} data-reveal={slide ? undefined : ''} style={`--d:${(i % 3) * 70}ms`} aria-hidden={v.copy ? 'true' : undefined}>
         <div class="vid__box">
           <video
             src={`/videos/${v.file}.mp4`}
@@ -39,6 +44,7 @@ const list = items ?? (tag ? videos.filter((v) => v.on.includes(tag)) : videos);
     ))
   }
 </div>
+</div>
 
 <script>
   const all = [...document.querySelectorAll<HTMLVideoElement>('.vid video')];
@@ -54,7 +60,15 @@ const list = items ?? (tag ? videos.filter((v) => v.on.includes(tag)) : videos);
       box.classList.add('is-playing');
       /* one video at a time */
       all.forEach((o) => o !== video && o.pause());
+      box.closest('.vgq')?.classList.add('is-held');
     });
+    /* a sliding strip stays still while one of its videos plays */
+    const release = () => {
+      const strip = box.closest('.vgq');
+      if (strip && ![...strip.querySelectorAll('video')].some((o) => !o.paused && !o.ended)) strip.classList.remove('is-held');
+    };
+    video.addEventListener('pause', release);
+    video.addEventListener('ended', release);
   });
 </script>
 
@@ -63,6 +77,39 @@ const list = items ?? (tag ? videos.filter((v) => v.on.includes(tag)) : videos);
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
     gap: 1rem;
+  }
+  .vgq {
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  }
+  .vg--slide {
+    display: flex;
+    gap: 0;
+    width: max-content;
+    animation: vg-slide 90s linear infinite;
+  }
+  .vg--slide .vid {
+    flex: none;
+    width: clamp(270px, 30vw, 400px);
+    margin-right: 1rem;
+  }
+  .vgq:hover .vg--slide,
+  .vgq:has(:focus-visible) .vg--slide,
+  .vgq.is-held .vg--slide {
+    animation-play-state: paused;
+  }
+  @keyframes vg-slide {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vgq {
+      overflow-x: auto;
+    }
+    .vg--slide {
+      animation: none;
+    }
   }
   .vid {
     margin: 0;
