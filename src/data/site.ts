@@ -81,6 +81,8 @@ export const processes: Entry[] = [
       'The first section of the refinery. Gums and phosphatides are hydrated and separated from the crude oil, free fatty acids are neutralized and removed as soapstock, and the oil is then washed to take out residual soap before it moves on to bleaching.',
       'ENN builds this section as a continuous line under ENN PT3 technology, sized to the crude oil being processed.',
     ],
+    image: 'process/neutralization.jpg',
+    diagram: true,
   },
   {
     slug: 'continuous-bleaching',
@@ -146,6 +148,8 @@ export const processes: Entry[] = [
       'Hydrogenation combines unsaturated fat with hydrogen, in the presence of a nickel catalyst, to partially or completely convert it into saturated fat, resulting in solid or semi-solid fats.',
       'With an ENN-designed low-RPM autoclave under ENN PT3 technology, efficient hydrogenation is achieved, giving a grainy, crystallised vanaspati.',
     ],
+    image: 'process/hydrogenation.jpg',
+    diagram: true,
   },
   {
     slug: 'inter-esterification',
