@@ -22,7 +22,7 @@ const heroSlides = [
   { src: gallery[7], pos: '60% 50%' },
   { src: img('ev/substation.jpg'), pos: '50% 50%' },
 ];
-const teaser = [7, 12, 22, 9, 18, 16].map((i) => gallery[i]);
+const teaser = [7, 12, 22, 9, 18, 16, 25, 3, 20, 14, 26, 10].map((i) => gallery[i]);
 ---
 
 <Base>
@@ -218,12 +218,16 @@ const teaser = [7, 12, 22, 9, 18, 16].map((i) => gallery[i]);
         </div>
         <a class="btn btn--ghost" href="/gallery/">View the gallery <span class="arrow">→</span></a>
       </div>
-      <div class="fab" data-reveal>
-        {teaser.map((g) => (
-          <a class="frame" href="/gallery/">
-            <Image src={g} alt="Equipment fabrication at the ENN workshop" width={640} height={640} fit="cover" densities={[1, 2]} />
-          </a>
-        ))}
+      <div class="fabq" data-reveal>
+        <div class="fab">
+          {[0, 1].flatMap((copy) =>
+            teaser.map((g) => (
+              <a class="frame" href="/gallery/" aria-hidden={copy ? 'true' : undefined} tabindex={copy ? -1 : undefined}>
+                <Image src={g} alt={copy ? '' : 'Equipment fabrication at the ENN workshop'} width={420} height={420} fit="cover" densities={[1, 2]} />
+              </a>
+            )),
+          )}
+        </div>
       </div>
     </div>
   </section>
@@ -727,13 +731,23 @@ const teaser = [7, 12, 22, 9, 18, 16].map((i) => gallery[i]);
   .fab__head .section-head {
     margin: 0;
   }
+  .fabq {
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  }
   .fab {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 0.75rem;
+    display: flex;
+    width: max-content;
+    animation: marq 70s linear infinite;
+  }
+  .fabq:hover .fab {
+    animation-play-state: paused;
   }
   .fab .frame {
+    flex: none;
+    width: clamp(170px, 20vw, 280px);
     aspect-ratio: 1;
+    margin-right: 0.75rem;
   }
   .fab img {
     transition: transform 0.5s ease;
@@ -741,9 +755,12 @@ const teaser = [7, 12, 22, 9, 18, 16].map((i) => gallery[i]);
   .fab .frame:hover img {
     transform: scale(1.06);
   }
-  @media (max-width: 900px) {
+  @media (prefers-reduced-motion: reduce) {
+    .fabq {
+      overflow-x: auto;
+    }
     .fab {
-      grid-template-columns: repeat(3, 1fr);
+      animation: none;
     }
   }
 
