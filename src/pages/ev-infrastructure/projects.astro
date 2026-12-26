@@ -5,6 +5,7 @@ import PageHero from '../../components/PageHero.astro';
 import EvSubnav from '../../components/EvSubnav.astro';
 import CTA from '../../components/CTA.astro';
 import { img } from '../../data/site';
+import VideoGrid from '../../components/VideoGrid.astro';
 import EvClients from '../../components/EvClients.astro';
 import { evBase, disciplines, evPhases, evCases, evOutcomes, evStates, evHandover } from '../../data/ev';
 ---
@@ -133,6 +134,16 @@ import { evBase, disciplines, evPhases, evCases, evOutcomes, evStates, evHandove
           ))
         }
       </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">From site</span>
+        <h2>Our sites on video.</h2>
+      </div>
+      <VideoGrid tag="ev-projects" />
     </div>
   </section>
 

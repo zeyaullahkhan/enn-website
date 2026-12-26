@@ -92,6 +92,20 @@ const scope = [
     </div>
   </section>
 
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Our team</span>
+        <h2>The people behind every plant.</h2>
+      </div>
+      <div class="team">
+        <figure class="team__ph" data-reveal><Image src={img('team/office-2.jpg')} alt="ENN engineers at work in the design office" width={760} height={520} fit="cover" densities={[1, 2]} /></figure>
+        <figure class="team__ph" data-reveal style="--d:80ms"><Image src={img('team/meeting.jpg')} alt="Project review meeting at ENN Engineers" width={760} height={520} fit="cover" densities={[1, 2]} /></figure>
+        <figure class="team__ph" data-reveal style="--d:160ms"><Image src={img('team/office-1.jpg')} alt="The ENN project team at their desks" width={760} height={520} fit="cover" densities={[1, 2]} /></figure>
+      </div>
+    </div>
+  </section>
+
   <section class="section section--paper">
     <div class="wrap">
       <div class="section-head" data-reveal>
@@ -143,6 +157,26 @@ const scope = [
 </Base>
 
 <style>
+  .team {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  .team__ph {
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+  .team__ph :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  @media (max-width: 760px) {
+    .team {
+      grid-template-columns: 1fr;
+    }
+  }
   .hero-photo {
     aspect-ratio: 16 / 10;
   }

@@ -311,16 +311,16 @@ export const industries: Entry[] = [
     image: 'industries/power.webp',
   },
   {
-    slug: 'steel',
+    slug: 'process-automation',
     kind: 'industry',
-    title: 'Steel',
-    short: 'Steel',
-    summary: 'High-strength alloys for construction, automotive and machinery.',
+    title: 'Automation of Process Industry',
+    short: 'Automation of Process Industry',
+    summary: 'Instrumentation and control that keep a process plant running steadily and safely.',
     body: [
-      'Steel is an alloy primarily composed of iron and carbon, known for its high tensile strength and durability. It is manufactured in many forms, such as sheets, bars and beams, and elements like chromium, nickel and manganese enhance properties such as corrosion resistance and hardness.',
-      'Steel production involves smelting, refining and alloying in large-scale industrial facilities. It provides the structural framework for buildings, bridges and infrastructure, and is widely used for vehicle bodies, machinery and tools.',
+      'Automation of a process plant brings its field instruments, control valves, drives and motors under one control system, so that flows, temperatures, pressures and levels are held at their set points without constant manual adjustment.',
+      'With PLC and SCADA based control, operators run the plant from a single screen, with interlocks, alarms and recorded process data. The result is consistent product quality, lower utility and manpower consumption, and safer day-to-day operation.',
     ],
-    image: 'industries/steel.jpg',
+    image: 'industries/automation.jpg',
   },
 ];
 
@@ -343,6 +343,14 @@ export const videos: Video[] = [
   { file: 'vessel-fabrication', kind: 'Fabrication', title: 'Process vessel in fabrication', text: 'A stainless steel vessel on rotators in the ENN workshop.', length: '1:35', on: ['epc-pmc-edc', 'home'] },
   { file: 'bakery-shortening-plant', kind: 'Plant in operation', title: 'Bakery shortening plant', text: 'Product filling, the control panel and the chilling unit of an ENN-built plant.', length: '1:35', tall: true, on: ['bakery-shortening', 'plant-operation'] },
   { file: 'filter-press', kind: 'Plant in operation', title: 'Membrane filter press', text: 'Filter plates opening for cake discharge.', length: '0:25', tall: true, on: ['fractionation'] },
+  { file: 'control-room-scada', kind: 'Plant in operation', title: 'Control room screens', text: 'Plant control screens for a vegetable oil refinery designed by ENN: bleaching, pretreatment, neutralizing and drying sections.', length: '0:44', on: ['plant-operation', 'process-automation'] },
+  { file: 'scada-sections', kind: 'Automation', title: 'Plant sections on the control screens', text: 'Neutralisation, drying, pretreatment and trend screens of the plant control system.', length: '1:26', on: ['process-automation'] },
+  { file: 'power-panel-busbars', kind: 'Automation', title: 'Power panel, inside view', text: 'Colour-coded busbars and control wiring inside a panel before despatch.', length: '1:15', tall: true, on: ['process-automation'] },
+  { file: 'heating-coil', kind: 'Fabrication', title: 'Heating coil inside a vessel', text: 'Concentric stainless coils fitted and clamped inside a process vessel.', length: '1:14', tall: true, on: ['epc-pmc-edc'] },
+  { file: 'pin-rotor-shaft', kind: 'Fabrication', title: 'Pin rotor shaft', text: 'Looking into the barrel of a pin rotor unit, with the pinned shaft turning.', length: '0:10', tall: true, on: ['bakery-shortening', 'margarine'] },
+  { file: 'ev-bus-charger', kind: 'EV infrastructure', title: '120 kW charger at an electric bus depot', text: 'A fast charger installed and opened up beside an electric bus.', length: '0:58', tall: true, on: ['ev-projects'] },
+  { file: 'ev-charger-installation', kind: 'EV infrastructure', title: 'Charger installation', text: 'The site team positioning and fixing a charger cabinet.', length: '0:57', tall: true, on: ['ev-projects'] },
+  { file: 'ev-depot-canopy', kind: 'EV infrastructure', title: 'Charging canopy under construction', text: 'Canopy steelwork and charger positions taking shape at a depot.', length: '1:50', on: ['ev-projects'] },
   { file: 'expeller-plant', kind: 'Plant in operation', title: 'Oil expeller section', text: 'Walk through an expeller section supplied by ENN in 2022.', length: '2:24', tall: true, on: ['plant-operation'] },
   { file: 'refinery-walkthrough', kind: 'Plant walkthrough', title: 'Refinery walkthrough', text: 'Process floor, centrifugal separator and the plant from outside.', length: '2:51', tall: true, on: ['plant-operation'] },
 ];
