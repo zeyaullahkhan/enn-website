@@ -269,7 +269,7 @@ const eyebrow =
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1rem;
-    padding-top: var(--section);
+    padding-block: var(--section);
   }
   .pager a {
     display: grid;
@@ -311,12 +311,29 @@ const eyebrow =
     }
   }
   @media (max-width: 1000px) {
-    .body,
+    .body:not(.body--solo),
     .body--solo {
       grid-template-columns: 1fr;
     }
     .side {
       position: static;
+    }
+    .side ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+    }
+  }
+  @media (max-width: 480px) {
+    .pager {
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+    }
+    .pager > span:empty {
+      display: none;
+    }
+    .pager a {
+      padding: 1rem 1.1rem;
     }
   }
 </style>

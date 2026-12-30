@@ -18,6 +18,17 @@ const path = Astro.url.pathname;
   </div>
 </nav>
 
+<script>
+  /* on phones the links are one scrolling row: bring the current page's link into view */
+  document.querySelectorAll<HTMLElement>('.sub__in').forEach((row) => {
+    const here = row.querySelector<HTMLElement>('[aria-current]');
+    if (!here || row.scrollWidth <= row.clientWidth) return;
+    const a = here.getBoundingClientRect();
+    const b = row.getBoundingClientRect();
+    row.scrollLeft += a.left - b.left - (b.width - a.width) / 2;
+  });
+</script>
+
 <style>
   .sub {
     border-bottom: 1px solid var(--line);

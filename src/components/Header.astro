@@ -27,6 +27,13 @@ const path = Astro.url.pathname;
                 )}
               </a>
               {item.children && (
+                <button class="sub-tog" type="button" aria-expanded="false" aria-label={`Show ${item.label} pages`} data-sub>
+                  <svg width="12" height="8" viewBox="0 0 10 6" aria-hidden="true">
+                    <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" />
+                  </svg>
+                </button>
+              )}
+              {item.children && (
                 <div class="menu">
                   <ul class:list={{ wide: item.children.length > 6 }}>
                     {item.children.map((c, i) => (
@@ -63,6 +70,13 @@ const path = Astro.url.pathname;
     const open = header.classList.toggle('open');
     burger.setAttribute('aria-expanded', String(open));
     document.body.style.overflow = open ? 'hidden' : '';
+  });
+  /* phone menu: each group of pages opens and closes on its own arrow */
+  document.querySelectorAll<HTMLButtonElement>('[data-sub]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const open = btn.parentElement!.classList.toggle('exp');
+      btn.setAttribute('aria-expanded', String(open));
+    });
   });
 </script>
 
@@ -200,6 +214,9 @@ const path = Astro.url.pathname;
     padding: 0.6rem 1.1rem;
     font-size: 0.88rem;
   }
+  .sub-tog {
+    display: none;
+  }
   .burger {
     display: none;
     width: 44px;
@@ -269,12 +286,41 @@ const path = Astro.url.pathname;
     .nav > ul > li > a svg {
       display: none;
     }
+    .nav > ul > li.has {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+    }
+    .sub-tog {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      background: none;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .sub-tog svg {
+      transition: transform 0.2s ease;
+    }
+    .exp > .sub-tog svg {
+      transform: rotate(180deg);
+    }
     .menu {
+      grid-column: 1 / -1;
       position: static;
       opacity: 1;
       visibility: visible;
       transform: none;
+      transition: none;
       padding: 0 0 0.9rem;
+      display: none;
+    }
+    .exp > .menu {
+      display: block;
     }
     .menu > ul,
     .menu > ul.wide {

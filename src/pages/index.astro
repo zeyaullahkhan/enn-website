@@ -324,6 +324,11 @@ const teaser = [7, 12, 22, 9, 18, 16, 25, 3, 20, 14, 26, 10].map((i) => gallery[
         document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on;
       }
       if (focus) tab.focus();
+      /* on phones the stages are one scrolling row: keep the chosen one in view */
+      const strip = tab.parentElement!;
+      if (strip.scrollWidth > strip.clientWidth) {
+        strip.scrollTo({ left: tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2, behavior: 'smooth' });
+      }
     };
     /* keep the panel area as tall as the tallest stage so the page does not jump while stages change */
     const panels = root.querySelector<HTMLElement>('.px__panels')!;
@@ -527,12 +532,24 @@ const teaser = [7, 12, 22, 9, 18, 16, 25, 3, 20, 14, 26, 10].map((i) => gallery[
     .stats {
       grid-template-columns: 1fr 1fr;
     }
-    .stats div:nth-child(3) {
+    .stats div + div:nth-child(3) {
       padding-left: 0;
       border-left: 0;
     }
     .stats div:nth-child(n + 3) {
       border-top: 1px solid var(--line);
+    }
+  }
+  @media (max-width: 480px) {
+    .hero__act {
+      display: grid;
+      width: 100%;
+    }
+    .hero__act .btn {
+      justify-content: center;
+    }
+    .div {
+      min-height: 400px;
     }
   }
 
@@ -663,10 +680,12 @@ const teaser = [7, 12, 22, 9, 18, 16, 25, 3, 20, 14, 26, 10].map((i) => gallery[
   .px .sheet {
     margin: 0;
   }
+  /* full width with a fixed ratio, so a diagram that has not loaded yet still takes its space */
   .px .sheet img {
+    width: 100%;
+    height: auto;
     max-height: 460px;
-    width: auto;
-    max-width: 100%;
+    object-fit: contain;
   }
   .px__empty {
     border: 1px dashed var(--line-strong);

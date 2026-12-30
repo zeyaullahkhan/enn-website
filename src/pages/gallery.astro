@@ -98,6 +98,16 @@ const items = await Promise.all(
     break-inside: avoid;
     cursor: zoom-in;
   }
+  /* phones: two columns instead of one very long one */
+  @media (max-width: 600px) {
+    .masonry {
+      columns: 2;
+      column-gap: 0.5rem;
+    }
+    .masonry a {
+      margin-bottom: 0.5rem;
+    }
+  }
   .masonry img {
     transition:
       transform 0.5s ease,
