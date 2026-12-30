@@ -1,6 +1,16 @@
 @import '@fontsource-variable/archivo/wdth.css';
 @import '@fontsource-variable/manrope';
 
+/* Archivo's "&" is an ornate Et shape; headings borrow the plain one from Manrope instead */
+@font-face {
+  font-family: 'ENN Amp';
+  src: url('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2-variations');
+  font-weight: 200 800;
+  font-stretch: 50% 200%;
+  font-display: swap;
+  unicode-range: U+0026;
+}
+
 /*
  * Design: a light, photo-led industrial site in ENN's own navy and orange.
  * Pages are white paper with navy ink; heroes, the header, the footer and a few bands are navy.
@@ -38,7 +48,7 @@
   --paper-ink: #0a1626;
   --paper-muted: #36435a;
 
-  --font-display: 'Archivo Variable', 'Arial Narrow', system-ui, sans-serif;
+  --font-display: 'ENN Amp', 'Archivo Variable', 'Arial Narrow', system-ui, sans-serif;
   --font-body: 'Manrope Variable', 'Segoe UI', system-ui, sans-serif;
   --font-mono: var(--font-body);
 

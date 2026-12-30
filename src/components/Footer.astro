@@ -19,7 +19,7 @@ const year = new Date().getFullYear();
       <a class="mail mono" href={`tel:${company.phones[0].replace(/\s/g, '')}`}>{company.phones[0]}</a>
     </div>
 
-    <nav aria-label="Company">
+    <nav aria-label="Company" class="ftr__co">
       <h2>Company</h2>
       <ul>
         <li><a href="/about/">About</a></li>
@@ -29,11 +29,14 @@ const year = new Date().getFullYear();
       </ul>
     </nav>
 
-    <nav aria-label="Services">
+    <nav aria-label="Services" class="ftr__svc">
       <h2>Services</h2>
       <ul>
         {services.map((s) => <li><a href={`/${s.slug}/`}>{s.short}</a></li>)}
       </ul>
+    </nav>
+
+    <nav aria-label="EV infrastructure" class="ftr__ev">
       <h2 class="ev">EV infrastructure</h2>
       <ul>
         {evPages.map((p) => <li><a href={p.href}>{p.short}</a></li>)}
@@ -65,6 +68,26 @@ const year = new Date().getFullYear();
     display: grid;
     gap: 2.5rem 2rem;
     grid-template-columns: 1.4fr 0.7fr 0.9fr 1.8fr;
+    grid-template-areas:
+      "brand co svc wide"
+      "brand co ev wide";
+    grid-template-rows: auto 1fr;
+    row-gap: 1.75rem;
+  }
+  .ftr__brand {
+    grid-area: brand;
+  }
+  .ftr__co {
+    grid-area: co;
+  }
+  .ftr__svc {
+    grid-area: svc;
+  }
+  .ftr__ev {
+    grid-area: ev;
+  }
+  .ftr__wide {
+    grid-area: wide;
   }
   .brand {
     display: inline-flex;
@@ -99,7 +122,6 @@ const year = new Date().getFullYear();
     margin-bottom: 1.1rem;
   }
   h2.ev {
-    margin-top: 1.75rem;
     color: var(--green);
   }
   ul {
@@ -141,10 +163,18 @@ const year = new Date().getFullYear();
   @media (max-width: 960px) {
     .ftr__grid {
       grid-template-columns: 1fr 1fr;
+      /* Services and EV are the same length, so they sit side by side; Company runs across in the same two columns */
+      grid-template-areas:
+        "brand brand"
+        "co co"
+        "svc ev"
+        "wide wide";
+      grid-template-rows: none;
+      row-gap: 2.25rem;
     }
-    .ftr__brand,
-    .ftr__wide {
-      grid-column: 1 / -1;
+    .ftr__co ul {
+      grid-template-columns: 1fr 1fr;
+      column-gap: 2rem;
     }
   }
   @media (max-width: 480px) {
